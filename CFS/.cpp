@@ -35,6 +35,30 @@ int main() {
     for(const auto &p : mans) cout << p << endl;
     for(const auto &p : caps) cout << p << endl; */
 }
+https://codeforces.com/problemset/problem/66/B
+// 66B. Petya and Countryside
+using namespace std;
+int main() {
+    int n, res = 0; cin >> n;
+    vector <int> arr(n), L(n, 0), R(n, 0);
+    for(int i = 0; i < n; ++i) cin >> arr[i]; /*
+    for(int i = 0; i < n; ++i) {
+        int cnt = 1; // the section itself
+        for(int j = i + 1; j < n && arr[j] <= arr[j - 1]; j++) ++cnt;
+        for(int j = i - 1; j >= 0 && arr[j] <= arr[j + 1]; j--) ++cnt;
+        res = max(res, cnt);
+    } */  for(int i = 1; i < n; ++i) {
+        if(arr[i] >= arr[i - 1]) L[i] = L[i - 1] + 1;
+    } for(int i = n - 2; i >= 0; --i) {
+        if(arr[i] >= arr[i + 1]) R[i] = R[i + 1] + 1;
+    } for(int i = 0; i < n; ++i) res = max(res, L[i] + R[i] + 1);
+    /*for(int i = 0; i < n; ++i) {
+        int l = i, r = i;
+        while(l > 0 && arr[l - 1] <= arr[l]) --l;
+        while(r + 1 < n && arr[r + 1] <= arr[r]) ++r;
+        res = max(res, r - l + 1);
+    } */ cout << res;
+}
 using namespace std;
 http://codeforces.com/contest/66/problem/B
 // 66B - Petya and Countryside
