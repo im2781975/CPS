@@ -515,8 +515,8 @@ int main() {
         int curr = ++freq[len];
         maxheight = max(maxheight, curr);
     } cout << maxheight << " " << freq.size() << endl;
-}
-https://codeforces.com/problemset/problem/38/A
+
+ps://codeforces.com/problemset/problem/38/A
 // 38A. Army
 using namespace std;
 int main() {
@@ -800,6 +800,67 @@ int main() {
     if(upper > lower) { for(int i = 0; i < str.length(); ++i) str[i] = toupper(str[i]); }
     else { for(int i = 0; i < str.length(); ++i) str[i] = tolower(str[i]); } */
     else { for(char &ch : str) ch = tolower(ch); } cout << str;
+}
+http://codeforces.com/problemset/problem/61/A
+// 61A. Ultra-Fast Mathematician
+using namespace std;
+int main() {
+    string str, ing, res = ""; cin >> str >> ing;
+    for(size_t i = 0; i < str.size(); ++i) {
+        // cout << (str[i] != ing[i] ? '1' : '0');
+        // res += (s1[i] == s2[i]) ? '0' : '1';
+        if ((str[i] == '1' && ing[i] == '0') || (str[i] == '0' && ing[i] == '1')) res += '1'; else res += '0';
+        // res += ((str[i] - '0') ^ (ing[i] - '0')) + '0';
+    } cout << res;
+}
+https://codeforces.com/problemset/problem/63/A
+// 63A. Sinking Ship
+using namespace std;
+using pr = pair <int, string>;
+int main() {
+    int n, order; cin >> n; vector <pr> crew(n);
+    // vector <string> groups[4];
+    // vector <string> rats, womans, mans, caps;
+    for(int i = 0; i < n; ++i) {
+        string name, status; cin >> name >> status;
+        if(status == "rat") order = 1; // rats.push_back(name); 
+        else if(status == "woman" || status == "child") order = 2; // womans.push_back(name);
+        else if(status == "man") order = 3; // mans.push_back(name);
+        else order = 4; // caps.push_back(name);
+        crew[i] = {order, name};
+        // groups[order].push_back(name);
+    } stable_sort(crew.begin(), crew.end(), [](const pr &a, const pr &b) { return a.first < b.first; });
+    for(const auto &val : crew) cout << val.second << endl; /*
+    for(auto &g : groups) {
+        for(auto &name : g) cout << name << endl;
+    } */ /* for(const auto &p : rats) cout << p << endl;
+    for(const auto &p : womans) cout << p << endl;
+    for(const auto &p : mans) cout << p << endl;
+    for(const auto &p : caps) cout << p << endl; */
+}
+https://codeforces.com/problemset/problem/66/B
+// 66B. Petya and Countryside
+using namespace std;
+int main() {
+    int n, res = 0; cin >> n;
+    vector <int> arr(n), L(n, 0), R(n, 0);
+    for(int i = 0; i < n; ++i) cin >> arr[i]; /*
+    for(int i = 0; i < n; ++i) {
+        int cnt = 1; // the section itself
+        for(int j = i + 1; j < n && arr[j] <= arr[j - 1]; j++) ++cnt;
+        for(int j = i - 1; j >= 0 && arr[j] <= arr[j + 1]; j--) ++cnt;
+        res = max(res, cnt);
+    } */  for(int i = 1; i < n; ++i) {
+        if(arr[i] >= arr[i - 1]) L[i] = L[i - 1] + 1;
+    } for(int i = n - 2; i >= 0; --i) {
+        if(arr[i] >= arr[i + 1]) R[i] = R[i + 1] + 1;
+    } for(int i = 0; i < n; ++i) res = max(res, L[i] + R[i] + 1);
+    /*for(int i = 0; i < n; ++i) {
+        int l = i, r = i;
+        while(l > 0 && arr[l - 1] <= arr[l]) --l;
+        while(r + 1 < n && arr[r + 1] <= arr[r]) ++r;
+        res = max(res, r - l + 1);
+    } */ cout << res;
 }
 // 61A
 using namespace std;
