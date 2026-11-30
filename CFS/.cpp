@@ -1,3 +1,14 @@
+http://codeforces.com/contest/69/problem/A
+// 69A.Young Physicist
+using namespace std;
+int main() {
+    int n, x = 0, y = 0, z = 0; cin >> n;
+    for(int i = 0; i < n; ++i) {
+        int a, b, c; cin >> a >> b >> c;
+        x += a; y += b; z += c;
+    } cout << ((x == 0 && y == 0 && z == 0) ? "YES" : "NO");
+}
+
 using namespace std;
 http://codeforces.com/contest/69/problem/A
 // 69A - Young Physicist
