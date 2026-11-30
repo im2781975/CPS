@@ -967,6 +967,50 @@ int main() {
         } turn++;
     }
 }
+https://codeforces.com/problemset/problem/80/A
+// 80A. Panoramix's Prediction
+using namespace std;
+bool isprime(int x) {
+    if(x < 2) return false;
+    // for(int i = 2; i <= x / 2; ++i) { if(x % i == 0) return false; }
+    for(int i = 2; i * i <= x; ++i) {
+        if(x % i == 0) return false; 
+    } return true;
+}
+int main() {
+    int n, m; if(!(cin >> n >> m)) return 0;
+    int nextprime = -1;
+    for(int i = n + 1; i <= m; ++i) {
+        if(isprime(i)) { nextprime = i; break;}
+    } cout << (nextprime == m ? "YES\n" : "NO\n");
+    return 0;
+}
+https://codeforces.com/problemset/problem/80/B
+// 80B. Depression
+using namespace std;
+int main() {
+    string str; cin >> str;
+    int HH = stoi(str.substr(0, 2)); HH %= 12;
+    int MM = stoi(str.substr(3, 2));
+    // double hour = 30.0 * (HH % 12) + 0.5 * MM;
+    double hour = 30.0 * HH + 0.5 * MM, mint = 6.0 * MM;
+    cout << fixed << setprecision(1) << hour << " ";
+    cout << fixed << setprecision(0) << mint<< endl;
+}
+https://codeforces.com/problemset/problem/81/A
+// 81A. Plug-in
+using namespace std;
+int main() {
+    string str, res; cin >> str; res.reserve(str.size()); /*
+    stack <char> st;
+    for(int i = str.size() - 1; i >= 0; --i) {
+        if(!st.empty() && st.top() == str[i]) st.pop(); else st.push(str[i]);
+    } while(!st.empty()) { res.push_back(st.top()); st.pop();
+    } */ for(char ch : str) {
+        if(!res.empty() && res.back() == ch) res.pop_back();
+        else res.push_back(ch);
+    } cout << res;
+}
 https://codeforces.com/problemset/problem/84/A
 // 84A. Toy Army
 using namespace std;
