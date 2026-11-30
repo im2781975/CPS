@@ -16,7 +16,18 @@ int main() {
     } cout << (nextprime == m ? "YES\n" : "NO\n");
     return 0;
 }
-
+https://codeforces.com/problemset/problem/80/B
+// 80B. Depression
+using namespace std;
+int main() {
+    string str; cin >> str;
+    int HH = stoi(str.substr(0, 2)); HH %= 12;
+    int MM = stoi(str.substr(3, 2));
+    // double hour = 30.0 * (HH % 12) + 0.5 * MM;
+    double hour = 30.0 * HH + 0.5 * MM, mint = 6.0 * MM;
+    cout << fixed << setprecision(1) << hour << " ";
+    cout << fixed << setprecision(0) << mint<< endl;
+}
 using namespace std;
 http://codeforces.com/problemset/problem/80/A
 // 80A - Panoramix's Prediction
