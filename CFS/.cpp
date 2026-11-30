@@ -35,6 +35,20 @@ int main() {
         } if(cnt != vec[i]) { cout << "NO"; return 0;}
     } cout << "YES";
 }
+https://codeforces.com/problemset/problem/78/B
+// 78B. Easter Eggs
+using namespace std;
+int main() {
+    int n; if(!(cin >> n)) return 0;
+    string base = "ROYGBIV", cycle = "GBIV";
+    string res; res.reserve(n);
+    /* const string tail[] = {"", "G", "GB", "YGB", "YGBI", "OYGBI", "OYGBIV"};
+    for(int i = 0; i < n / 7; ++i) res += "ROYGBIV"; 
+    res += tail[n % 7]; */
+    for(int i = 0; i < n; ++i) {
+        res += (i < 7) ? base[i] : cycle[(i - 7) % 4];
+    } cout << res;
+}
 
 https://codeforces.com/contest/75/problem/A
 // A. Life Without Zeros
