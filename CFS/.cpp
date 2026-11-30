@@ -23,6 +23,18 @@ int main() {
     ll a, b; if(!(cin >> a >> b)) return 0;
     cout << ((pullnull(a) + pullnull(b) == pullnull(a + b)) ? "YES" : "NO");
 }
+https://codeforces.com/problemset/problem/78/A
+// 78A. Haiku
+using namespace std;
+int main() {
+    vector <int> vec {5, 7, 5}; string vowel = "aeiou";
+    for(int i = 0; i < 3; ++i) {
+        int cnt = 0; string str; getline(cin, str);
+        for(char ch : str) {
+            if(vowel.find(ch) != string::npos) ++cnt;
+        } if(cnt != vec[i]) { cout << "NO"; return 0;}
+    } cout << "YES";
+}
 
 https://codeforces.com/contest/75/problem/A
 // A. Life Without Zeros
