@@ -1,3 +1,22 @@
+http://codeforces.com/problemset/problem/80/A
+// 80A - Panoramix's Prediction
+using namespace std;
+bool isprime(int x) {
+    if(x < 2) return false;
+    // for(int i = 2; i <= x / 2; ++i) { if(x % i == 0) return false; }
+    for(int i = 2; i * i <= x; ++i) {
+        if(x % i == 0) return false; 
+    } return true;
+}
+int main() {
+    int n, m; if(!(cin >> n >> m)) return 0;
+    int nextprime = -1;
+    for(int i = n + 1; i <= m; ++i) {
+        if(isprime(i)) { nextprime = i; break;}
+    } cout << (nextprime == m ? "YES\n" : "NO\n");
+    return 0;
+}
+
 using namespace std;
 http://codeforces.com/problemset/problem/80/A
 // 80A - Panoramix's Prediction
