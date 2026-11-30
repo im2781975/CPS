@@ -896,6 +896,77 @@ int main() {
         if(score > maxi) { maxi = score; leader = handle;}
     } cout << leader;
 }
+https://codeforces.com/contest/75/problem/A
+// 75A. Life Without Zeros
+using namespace std;
+using ll = long long;
+ll pullnull(ll val) {
+    string res, str = to_string(val); /*
+    for(int i = 0; i < str.length(); ++i) {
+        if(str[i] != '0') res += str[i];
+    } */ for(char ch : str) {
+        if(ch != '0') res.push_back(ch);
+    } return stoll(res); /*
+    str.erase(remove(str.begin(), str.end(), '0'), str.end());
+    return str.empty()? 0 : stoll(str); */
+}
+ll pullnull(ll val) {
+    ll res = 0, tmp = 1;
+    while(val > 0) {
+        ll dig = val % 10; val /= 10;
+        if(dig != 0) { res += dig * tmp; tmp *= 10;}
+    } return res;
+}
+int main() {
+    ll a, b; if(!(cin >> a >> b)) return 0;
+    cout << ((pullnull(a) + pullnull(b) == pullnull(a + b)) ? "YES" : "NO");
+}
+https://codeforces.com/problemset/problem/78/A
+// 78A. Haiku
+using namespace std;
+int main() {
+    vector <int> vec {5, 7, 5}; string vowel = "aeiou";
+    for(int i = 0; i < 3; ++i) {
+        int cnt = 0; string str; getline(cin, str);
+        for(char ch : str) {
+            if(vowel.find(ch) != string::npos) ++cnt;
+        } if(cnt != vec[i]) { cout << "NO"; return 0;}
+    } cout << "YES";
+}
+https://codeforces.com/problemset/problem/78/B
+// 78B. Easter Eggs
+using namespace std;
+int main() {
+    int n; if(!(cin >> n)) return 0;
+    string base = "ROYGBIV", cycle = "GBIV";
+    string res; res.reserve(n);
+    /* const string tail[] = {"", "G", "GB", "YGB", "YGBI", "OYGBI", "OYGBIV"};
+    for(int i = 0; i < n / 7; ++i) res += "ROYGBIV"; 
+    res += tail[n % 7]; */
+    for(int i = 0; i < n; ++i) {
+        res += (i < 7) ? base[i] : cycle[(i - 7) % 4];
+    } cout << res;
+}
+https://codeforces.com/problemset/problem/79/A
+// 79A. Bus Game
+using namespace std;
+int main() {
+    int x, y, turn = 0; cin >> x >> y;
+    while (true) {
+        bool moved = false;
+        if(turn % 2 == 0) {
+            if (x >= 2 && y >= 2) { x -= 2; y -= 2; moved = true; }
+            else if (x >= 1 && y >= 12) { x -= 1; y -= 12; moved = true; }
+            else if (y >= 22) { y -= 22; moved = true; }
+            if(!moved) { cout << "Hanako" << endl; break;}
+        } else {
+            if (y >= 22) { y -= 22; moved = true; }
+            else if(x >= 1 && y >= 12) { x -= 1; y -= 12; moved = true;}
+            else if(x >= 2 && y >= 2) { x -= 2; y -= 2; moved = true; }
+            if(!moved) { cout << "Ciel" << endl; break; }
+        } turn++;
+    }
+}
 https://codeforces.com/problemset/problem/84/A
 // 84A. Toy Army
 using namespace std;
