@@ -1,5 +1,5 @@
-http://codeforces.com/problemset/problem/80/A
-// 80A - Panoramix's Prediction
+https://codeforces.com/problemset/problem/80/A
+// 80A. Panoramix's Prediction
 using namespace std;
 bool isprime(int x) {
     if(x < 2) return false;
@@ -27,6 +27,20 @@ int main() {
     double hour = 30.0 * HH + 0.5 * MM, mint = 6.0 * MM;
     cout << fixed << setprecision(1) << hour << " ";
     cout << fixed << setprecision(0) << mint<< endl;
+}
+https://codeforces.com/problemset/problem/81/A
+// 81A. Plug-in
+using namespace std;
+int main() {
+    string str, res; cin >> str; res.reserve(str.size()); /*
+    stack <char> st;
+    for(int i = str.size() - 1; i >= 0; --i) {
+        if(!st.empty() && st.top() == str[i]) st.pop(); else st.push(str[i]);
+    } while(!st.empty()) { res.push_back(st.top()); st.pop();
+    } */ for(char ch : str) {
+        if(!res.empty() && res.back() == ch) res.pop_back();
+        else res.push_back(ch);
+    } cout << res;
 }
 using namespace std;
 http://codeforces.com/problemset/problem/80/A
