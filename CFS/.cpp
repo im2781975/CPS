@@ -1,4 +1,30 @@
 https://codeforces.com/contest/75/problem/A
+// 75A. Life Without Zeros
+using namespace std;
+using ll = long long;
+ll pullnull(ll val) {
+    string res, str = to_string(val); /*
+    for(int i = 0; i < str.length(); ++i) {
+        if(str[i] != '0') res += str[i];
+    } */ for(char ch : str) {
+        if(ch != '0') res.push_back(ch);
+    } return stoll(res); /*
+    str.erase(remove(str.begin(), str.end(), '0'), str.end());
+    return str.empty()? 0 : stoll(str); */
+}
+ll pullnull(ll val) {
+    ll res = 0, tmp = 1;
+    while(val > 0) {
+        ll dig = val % 10; val /= 10;
+        if(dig != 0) { res += dig * tmp; tmp *= 10;}
+    } return res;
+}
+int main() {
+    ll a, b; if(!(cin >> a >> b)) return 0;
+    cout << ((pullnull(a) + pullnull(b) == pullnull(a + b)) ? "YES" : "NO");
+}
+
+https://codeforces.com/contest/75/problem/A
 // A. Life Without Zeros
 using namespace std;
 int removezero(int a){
