@@ -862,31 +862,39 @@ int main() {
         res = max(res, r - l + 1);
     } */ cout << res;
 }
-// 61A
+http://codeforces.com/contest/69/problem/A
+// 69A.Young Physicist
 using namespace std;
-void ultraFast(){
-    string str, tmp;
-    cin >> str >> tmp;
-    for(int i = 0; i < str.size(); i++){
-        if(str[i] != tmp[i])
-            cout << "1";
-        else
-            cout << "0";
+int main() {
+    int n, x = 0, y = 0, z = 0; cin >> n;
+    for(int i = 0; i < n; ++i) {
+        int a, b, c; cin >> a >> b >> c;
+        x += a; y += b; z += c;
+    } cout << ((x == 0 && y == 0 && z == 0) ? "YES" : "NO");
+}
+https://codeforces.com/problemset/problem/71/A
+// 71A. Way Too Long Words
+using namespace std;
+int main() {
+    int t; cin >> t;
+    while(t--) {
+        string str; cin >> str;
+        if(str.size() > 10) cout << str.front() << (str.size() - 2) << str.back() << endl;
+        else cout << str << endl;
     }
 }
-// 69A
+https://codeforces.com/problemset/problem/74/A
+// 74A. Room Leader
 using namespace std;
-void YoungPhysicist(){
-    int n; cin >> n;
-    int sumx = 0, sumy = 0, sumz = 0;
-    while(n--){
-        int x, y, z; cin >> x >> y >> z;
-        sumx += x; sumy += y; sumz += z;
-    }
-    if(sumx == 0 && sumy == 0 && sumz)
-        cout << "Yes";
-    else
-        cout << "No";
+int main() {
+    int n; if(!(cin >> n)) return 0;
+    int maxi = INT_MIN; string leader;
+    for(int i = 0; i < n; ++i) {
+        int plus, neg, a, b, c, d, e;
+        string handle; cin >> handle >> plus >> neg >> a >> b >> c >> d >> e;
+        int score = plus * 100 - neg * 50 + a + b + c + d + e;
+        if(score > maxi) { maxi = score; leader = handle;}
+    } cout << leader;
 }
 https://codeforces.com/problemset/problem/84/A
 // 84A. Toy Army
