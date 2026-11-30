@@ -8,7 +8,17 @@ int main() {
         x += a; y += b; z += c;
     } cout << ((x == 0 && y == 0 && z == 0) ? "YES" : "NO");
 }
-
+https://codeforces.com/problemset/problem/71/A
+// 71A. Way Too Long Words
+using namespace std;
+int main() {
+    int t; cin >> t;
+    while(t--) {
+        string str; cin >> str;
+        if(str.size() > 10) cout << str.front() << (str.size() - 2) << str.back() << endl;
+        else cout << str << endl;
+    }
+}
 using namespace std;
 http://codeforces.com/contest/69/problem/A
 // 69A - Young Physicist
