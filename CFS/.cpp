@@ -20,28 +20,14 @@ int main(){
 https://codeforces.com/problemset/problem/92/A
 // A. Chips
 using namespace std;
-int main(){
-    int n, m;
-    cin >> n >> m;
-    m %= (n * (n + 1) / 2);
-    for (int i = 1; i <= n; ++i){
-        if (m < i)    break;
-        m -= i;
-    }
-    cout << m << endl;
-    return 0;
-}
-using namespace std;
 int main() {
-    int n, m; cin >> n >> m;
-    m %= (n * (n + 1) / 2);
-    for (int i = 1; i <= n; ++i) {
-        if (m < i) break;
-        m -= i;
-    }
-    cout << m << endl;
-    return 0;
+    int n, m; if(!(cin >> n >> m)) return 0;
+    int need = n * (n + 1) / 2; m = m % need;
+    for(int i = 1; i <= n; ++i) {
+        if (m < i) break; m -= i;
+    } cout << m;
 }
+
 https://codeforces.com/problemset/problem/92/B
 // B. Binary Number
 using namespace std;
