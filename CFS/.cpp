@@ -8,19 +8,6 @@ int main() {
     while (n > 5 * k) { n -= 5 * k; k *= 2; }
     cout << names[(n - 1) / k];
 }
-https://codeforces.com/problemset/problem/82/A
-// A. Double Cola
-using namespace std;
-int main(){
-    int n; cin >> n;
-    int r = 1;
-    while (r * 5 < n){
-        n -= r * 5;
-        r *= 2;
-    }
-    string names[] = {"Sheldon", "Leonard", "Penny", "Rajesh", "Howard"};
-    cout << names[(n - 1) / r] << endl;
-}
 https://codeforces.com/problemset/problem/84/A
 // A. Toy Army
 using namespace std;
