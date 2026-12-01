@@ -1,4 +1,14 @@
 https://codeforces.com/problemset/problem/82/A
+// 82A. Double Cola
+using namespace std;
+using ll = long long;
+int main() {
+	ll n, k = 1; if(!(cin >> n)) return 0;
+    vector <string> names = {"Sheldon", "Leonard", "Penny", "Rajesh", "Howard"};
+    while (n > 5 * k) { n -= 5 * k; k *= 2; }
+    cout << names[(n - 1) / k];
+}
+https://codeforces.com/problemset/problem/82/A
 // A. Double Cola
 using namespace std;
 int main(){
