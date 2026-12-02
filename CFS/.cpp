@@ -9,7 +9,7 @@ int main() {
     cout << names[(n - 1) / k];
 }
 https://codeforces.com/problemset/problem/84/A
-// A. Toy Army
+// 84A. Toy Army
 using namespace std;
 int main(){
     int n; cin >> n;
@@ -18,7 +18,7 @@ int main(){
     return 0;
 }
 https://codeforces.com/problemset/problem/92/A
-// A. Chips
+// 92A. Chips
 using namespace std;
 int main() {
     int n, m; if(!(cin >> n >> m)) return 0;
@@ -44,6 +44,28 @@ int main() {
     } //if(carry == 1) cnt += 1; cout << cnt; 
     cout << cnt + carry;
 }
+https://codeforces.com/problemset/problem/94/A
+// 94A. Restoring Password
+using namespace std;
+int main() {
+    string str, dig[10]; if(!(cin >> str)) return 0;
+    for(int i = 0; i < 10; ++i) cin >> dig[i];
+    for(int i = 0; i < 8; ++i) {
+        string tmp = str.substr(i * 10, 10);
+        for(int j = 0; j < 10; ++j) {
+            if(tmp == dig[j]) { cout << j; break;}
+        }
+    } /* unordered_map <string, char> mp;
+    for(int i = 0; i < 10; ++i) {
+        string code; cin >> code; 
+        mp[code] = char('0' + i);
+    } string res; res.reserve(8);
+    for(int i = 0; i < 8; ++i) {
+        string part = str.substr(i * 10, 10);
+        res += mp[part];
+    } cout << res; */
+}
+
 https://codeforces.com/problemset/problem/92/B
 // B. Binary Number
 using namespace std;
