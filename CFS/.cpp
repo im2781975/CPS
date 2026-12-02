@@ -27,7 +27,23 @@ int main() {
         if (m < i) break; m -= i;
     } cout << m;
 }
-
+https://codeforces.com/problemset/problem/92/B
+// 92B. Binary Number
+using namespace std;
+int main() {
+    string str; if(!(cin >> str)) return 0;
+    int len = str.size();
+    if(len == 1) { cout << 0; return 0; }
+    long long cnt = 0, carry = 0;
+    for(int i = len - 1; i >= 1; --i) {
+        int bit = (str[i] - '0') + carry;
+        // if(bit == 0) { cnt += 1; carry = 0;}
+        if(bit == 1) { cnt += 2; carry = 1;}
+        else { cnt += 1; carry = bit / 2;}
+        // else { cnt += 1; carry = 1;}
+    } //if(carry == 1) cnt += 1; cout << cnt; 
+    cout << cnt + carry;
+}
 https://codeforces.com/problemset/problem/92/B
 // B. Binary Number
 using namespace std;
