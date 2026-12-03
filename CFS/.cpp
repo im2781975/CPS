@@ -65,7 +65,24 @@ int main() {
         res += mp[part];
     } cout << res; */
 }
-
+https://codeforces.com/problemset/problem/96/A
+// 96A. Football
+using namespace std;
+int main() {
+    string str; int cnt = 1; cin >> str;
+    bool flag = false;
+    for(int i = 0; i + 7 <= str.length(); ++i) {
+        int ones = count(s.begin() + i, s.begin() + i + 7, '1');
+        if(ones == 0 || ones == 7) flag = true;
+    } cout << (flag ? "YES" : "NO"); /*
+    for(size_t i = 1; i < str.size(); ++i) {
+        if (str[i] == str[i - 1]) {
+            ++cnt; if (cnt >= 7) { cout << "YES"; return 0; }
+        } else cnt = 1;
+    } cout << "NO"; */ /*
+    if (str.find("1111111") != string::npos || str.find("0000000") != string::npos) cout << "YES";
+    else cout << "NO"; */
+}
 https://codeforces.com/problemset/problem/92/B
 // B. Binary Number
 using namespace std;
