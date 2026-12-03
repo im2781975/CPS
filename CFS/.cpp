@@ -65,6 +65,29 @@ int main() {
         res += mp[part];
     } cout << res; */
 }
+https://codeforces.com/problemset/problem/94/B
+// 94B. Friends
+using namespace std;
+int main() {
+    int m; cin >> m; int deg[6] = {0}; bool gh[6][6] = {};
+    for(int i = 0; i < m; ++i) {
+        int a, b; cin >> a >> b;
+        deg[a]++; deg[b]++;
+        // gh[a][b] = gh[b][a] = true;
+    } bool penta = true;
+    for(int i = 1; i <= 5; ++i) {
+        if (deg[i] != 2) penta = false;
+    } cout << (penta ? "FAIL" : "WIN"); /*
+    for(int i = 1; i <= 5; ++i) {
+        for (int j = i + 1; j <= 5; ++j) {
+            for (int k = j + 1; k <= 5; ++k) {
+                if (gh[i][j] == gh[j][k] && gh[j][k] == gh[i][k]) {
+                    cout << "WIN"; return 0;
+                }
+            }
+        }
+    } cout << "Fail"; */
+}
 https://codeforces.com/problemset/problem/96/A
 // 96A. Football
 using namespace std;
