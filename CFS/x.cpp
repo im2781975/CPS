@@ -1020,6 +1020,128 @@ int main() {
     // cout << (2 * n) - (n / 2);
     cout << 3 * n / 2;
 }
+https://codeforces.com/problemset/problem/82/A
+// 82A. Double Cola
+using namespace std;
+using ll = long long;
+int main() {
+	ll n, k = 1; if(!(cin >> n)) return 0;
+    vector <string> names = {"Sheldon", "Leonard", "Penny", "Rajesh", "Howard"};
+    while (n > 5 * k) { n -= 5 * k; k *= 2; }
+    cout << names[(n - 1) / k];
+}
+https://codeforces.com/problemset/problem/84/A
+// 84A. Toy Army
+using namespace std;
+int main(){
+    int n; cin >> n;
+    cout << n + n / 2 << endl;
+	// cout << n * 3 / 2;
+    return 0;
+}
+https://codeforces.com/problemset/problem/92/A
+// 92A. Chips
+using namespace std;
+int main() {
+    int n, m; if(!(cin >> n >> m)) return 0;
+    int need = n * (n + 1) / 2; m = m % need;
+    for(int i = 1; i <= n; ++i) {
+        if (m < i) break; m -= i;
+    } cout << m;
+}
+https://codeforces.com/problemset/problem/92/B
+// 92B. Binary Number
+using namespace std;
+int main() {
+    string str; if(!(cin >> str)) return 0;
+    int len = str.size();
+    if(len == 1) { cout << 0; return 0; }
+    long long cnt = 0, carry = 0;
+    for(int i = len - 1; i >= 1; --i) {
+        int bit = (str[i] - '0') + carry;
+        // if(bit == 0) { cnt += 1; carry = 0;}
+        if(bit == 1) { cnt += 2; carry = 1;}
+        else { cnt += 1; carry = bit / 2;}
+        // else { cnt += 1; carry = 1;}
+    } //if(carry == 1) cnt += 1; cout << cnt; 
+    cout << cnt + carry;
+}
+https://codeforces.com/problemset/problem/94/A
+// 94A. Restoring Password
+using namespace std;
+int main() {
+    string str, dig[10]; if(!(cin >> str)) return 0;
+    for(int i = 0; i < 10; ++i) cin >> dig[i];
+    for(int i = 0; i < 8; ++i) {
+        string tmp = str.substr(i * 10, 10);
+        for(int j = 0; j < 10; ++j) {
+            if(tmp == dig[j]) { cout << j; break;}
+        }
+    } /* unordered_map <string, char> mp;
+    for(int i = 0; i < 10; ++i) {
+        string code; cin >> code; 
+        mp[code] = char('0' + i);
+    } string res; res.reserve(8);
+    for(int i = 0; i < 8; ++i) {
+        string part = str.substr(i * 10, 10);
+        res += mp[part];
+    } cout << res; */
+}
+https://codeforces.com/problemset/problem/94/B
+// 94B. Friends
+using namespace std;
+int main() {
+    int m; cin >> m; int deg[6] = {0}; bool gh[6][6] = {};
+    for(int i = 0; i < m; ++i) {
+        int a, b; cin >> a >> b;
+        deg[a]++; deg[b]++;
+        // gh[a][b] = gh[b][a] = true;
+    } bool penta = true;
+    for(int i = 1; i <= 5; ++i) {
+        if (deg[i] != 2) penta = false;
+    } cout << (penta ? "FAIL" : "WIN"); /*
+    for(int i = 1; i <= 5; ++i) {
+        for (int j = i + 1; j <= 5; ++j) {
+            for (int k = j + 1; k <= 5; ++k) {
+                if (gh[i][j] == gh[j][k] && gh[j][k] == gh[i][k]) {
+                    cout << "WIN"; return 0;
+                }
+            }
+        }
+    } cout << "Fail"; */
+}
+https://codeforces.com/problemset/problem/96/A
+// 96A. Football
+using namespace std;
+int main() {
+    string str; int cnt = 1; cin >> str;
+    bool flag = false;
+    for(int i = 0; i + 7 <= str.length(); ++i) {
+        int ones = count(s.begin() + i, s.begin() + i + 7, '1');
+        if(ones == 0 || ones == 7) flag = true;
+    } cout << (flag ? "YES" : "NO"); /*
+    for(size_t i = 1; i < str.size(); ++i) {
+        if (str[i] == str[i - 1]) {
+            ++cnt; if (cnt >= 7) { cout << "YES"; return 0; }
+        } else cnt = 1;
+    } cout << "NO"; */ /*
+    if (str.find("1111111") != string::npos || str.find("0000000") != string::npos) cout << "YES";
+    else cout << "NO"; */
+}
+https://codeforces.com/contest/99/problem/A
+// 99A. Help Far Away Kingdom
+using namespace std;
+int main() {
+    string str; cin >> str;
+    size_t dot = str.find('.'); /*
+    if(str[dot - 1] == '9'){ cout << "GOTO Vasilisa."; return 0; }
+    if(str[dot + 1] >= '5') str[dot - 1]++;
+    cout << str.substr(0, dot); */
+    string a = str.substr(0, dot);
+    string b = str.substr(dot + 1);
+    if(a.back() == '9') { cout << "GOTO Vasilisa." << endl; return 0; }
+    if(b[0] >= '5') a.back() += 1; cout << a;
+}
 // 112A
 using namespace std;
 void PetyaString(){
