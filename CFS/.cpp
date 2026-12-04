@@ -106,6 +106,20 @@ int main() {
     if (str.find("1111111") != string::npos || str.find("0000000") != string::npos) cout << "YES";
     else cout << "NO"; */
 }
+https://codeforces.com/contest/99/problem/A
+// 99A. Help Far Away Kingdom
+using namespace std;
+int main() {
+    string str; cin >> str;
+    size_t dot = str.find('.'); /*
+    if(str[dot - 1] == '9'){ cout << "GOTO Vasilisa."; return 0; }
+    if(str[dot + 1] >= '5') str[dot - 1]++;
+    cout << str.substr(0, dot); */
+    string a = str.substr(0, dot);
+    string b = str.substr(dot + 1);
+    if(a.back() == '9') { cout << "GOTO Vasilisa." << endl; return 0; }
+    if(b[0] >= '5') a.back() += 1; cout << a;
+}
 https://codeforces.com/problemset/problem/92/B
 // B. Binary Number
 using namespace std;
