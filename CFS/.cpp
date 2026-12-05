@@ -1,3 +1,22 @@
+https://codeforces.com/problemset/problem/102/B
+// 102B. Sum of Digits
+using namespace std;
+int digitsum(int val) {
+    int res = 0;
+    while (val > 0) { res += val % 10; val /= 10; } return res;
+}
+int main() {
+    string str; cin >> str; int cnt = 0; /*
+    while(str.size() > 1) { 
+        int res = 0; for (char ch : str) res += ch - '0';
+        str = to_string(res); ++cnt;
+    } */if(str.size() > 1) {
+        int res = 0; cnt = 1;
+        for (char ch : str) res += ch - '0';
+        while (res >= 10) { res = digitsum(res); ++cnt; }
+    } cout << cnt;
+}
+
 using namespace std;
 // contest/102/problem/B
 // B. Sum of Digits
