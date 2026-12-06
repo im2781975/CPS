@@ -16,7 +16,16 @@ int main() {
         while (res >= 10) { res = digitsum(res); ++cnt; }
     } cout << cnt;
 }
-
+https://codeforces.com/problemset/problem/104/A
+// 104A. Blackjack
+using namespace std;
+int main() {
+    int n; cin >> n;
+    int need = n - 10;
+    if (need <= 0 || need > 11) cout << 0;
+    else if (need == 10) cout << 15;
+    else cout << 4;
+}
 using namespace std;
 // contest/102/problem/B
 // B. Sum of Digits
