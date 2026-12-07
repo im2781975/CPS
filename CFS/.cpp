@@ -1,4 +1,36 @@
 https://codeforces.com/problemset/problem/116/B
+// 116B. Little Pigs and Wolves
+using namespace std;
+int main() {
+    int n, m, eaten = 0; if(!(cin >> n >> m)) return 0;
+    vector <string> grid(n);
+    for(int i = 0; i < n; ++i) cin >> grid[i];
+    int res = 0;
+    for(int i = 0; i < n; i++) {
+        for(int j = 0; j < m; j++) {
+            if (grid[i][j] == 'W') {
+                bool hasPig = false;
+                if (i > 0 && grid[i - 1][j] == 'P') hasPig = true;
+            	if (i + 1 < n && grid[i + 1][j] == 'P') hasPig = true;
+            	if (j > 0 && grid[i][j - 1] == 'P') hasPig = true;
+            	if (j + 1 < m && grid[i][j + 1] == 'P') hasPig = true;
+                if (hasPig) ++res;
+            }
+        }
+    } cout << res; /*
+    int dr[4] = {-1, 1, 0, 0}, dc[4] = {0, 0, 1, -1};
+    for(int r = 0; r < n; ++r) {
+        for(int c = 0; c < m; ++c) {
+            if (grid[r][c] == 'P') {
+                for(int d = 0; d < 4; ++d) {
+                    int nr = r + dr[d], nc = c + dc[d];
+                    if(nr >= 0 && nr < n && nc >= 0 && nc < m && grid[nr][nc] == 'W') { grid[nr][nc] = '.'; ++eaten; break; }
+                }
+            }
+        }
+    } cout << eaten; */
+}
+https://codeforces.com/problemset/problem/116/B
 // B. Little Pigs and Wolves
 using namespace std;
 int main(){
