@@ -46,6 +46,33 @@ int main() {
         // if (ch != 'a' && ch != 'o' && ch != 'y' && ch != 'e' && ch != 'u' && ch != 'i') { res += '.'; res += ch; }
     } cout << res;
 }
+https://codeforces.com/problemset/problem/119/A
+// 119A. Epic Game
+using namespace std;
+// int gcd(int a, int b) { return a ? gcd(b % a, a) : b; }
+int gcd(int x, int y) {
+    while(y != 0) { int z = x % y; x = y; y = z; } return x;
+}
+int main() {
+    int a, b, n; if(!(cin >> a >> b >> n)) return 0;
+    while(true) {
+        int simon = gcd(a, n);
+        if (n < simon) { cout << 1; break; } n -= simon;
+        int antisimon = gcd(b, n);
+        if(n < antisimon) { cout << 0; break; } n -= antisimon;
+    } /* while(true) {
+        n -= gcd(a, n); if(n == 0) { cout << 0; break; }
+        n -= gcd(b, n); if(n == 0) { cout << 1; break;}
+    } */ /* int turn 0; while (n > 0) {
+        n -= gcd(turn ? b : a, n); turn ^= 1;
+    } cout << (turn ? 0 : 1); */ /*
+    bool simon = true; 
+    while (n > 0) {
+        if (simon) n -= gcd(a, n);
+        else n -= gcd(b, n);
+    } simon = !simon; 
+    cout << (simon ? 1 : 0) << endl; */
+}
 https://codeforces.com/problemset/problem/116/B
 // B. Little Pigs and Wolves
 using namespace std;
