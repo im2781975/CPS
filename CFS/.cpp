@@ -78,6 +78,17 @@ int main() {
     else if(str.compare(ing) < 0) cout << -1; // else if (str < ing) cout << -1;
     else cout << 0;
 }
+https://codeforces.com/problemset/problem/116/A?locale=ru
+// 116A. Tram
+using namespace std;
+int main() {
+    int n; if(!(cin >> n)) return 0;
+    int curr = 0, cap = 0;
+    for(int i = 0; i < n; ++i) {
+        int a, b; cin >> a >> b;
+        curr = curr - a + b; cap = max(cap, curr);
+    } cout << cap;
+}
 using namespace std;
 // contest/102/problem/B
 // B. Sum of Digits
