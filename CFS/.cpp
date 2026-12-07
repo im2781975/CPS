@@ -30,6 +30,22 @@ int main() {
         }
     } cout << eaten; */
 }
+https://codeforces.com/problemset/problem/118/A
+// 118A. String Task
+using namespace std;
+int main() {
+    string str; cin >> str;
+    // transform(str.begin(), str.end(), str.begin(), ::tolower);
+    string vowels = "aeiouy", res = ""; /*
+    for (int i = 0; i < str.size(); ++i) {
+        /* if (str[i] >= 'A' && str[i] <= 'Z') str[i] += 32;
+        if(str[i] != 'a' && str[i] != 'e' && str[i] != 'i' && str[i] != 'o' && str[i] != 'u' && str[i] != 'y') cout << '.' << str[i];
+    } */ for(char ch : str) {
+        char lower = tolower(ch);
+        if (vowels.find(lower) == string::npos) { res += '.'; res += lower; }
+        // if (ch != 'a' && ch != 'o' && ch != 'y' && ch != 'e' && ch != 'u' && ch != 'i') { res += '.'; res += ch; }
+    } cout << res;
+}
 https://codeforces.com/problemset/problem/116/B
 // B. Little Pigs and Wolves
 using namespace std;
