@@ -39,6 +39,21 @@ int main() {
     if(str[1] == ing[1]) cout << ((tmp.find(str[0]) > tmp.find(ing[0])) ? "YES" : "NO");
     else cout << ((str[1] == trump) ? "YES" : "NO"); */
 }
+https://codeforces.com/problemset/problem/110/A
+// 110A. Nearly Lucky Number
+using namespace std;
+int main() { 
+    int cnt = 0; string str; if(!(cin >> str)) return 0;
+    // for (char ch : str) { if(ch == '4' || ch == '7') ++cnt;}
+    int x = count(str.begin(), str.end(), '4');
+    int y = count(str.begin(), str.end(), '7');
+    cout << (((x + y) == 4 || (x + y) == 7) ? "YES" : "NO"); /* int n; cin >> n;
+    while(n != 0) {
+        int tmp = n % 10; n /= 10;
+        if(tmp == 4 || tmp == 7) ++cnt;
+    } cout << ((cnt == 4 || cnt == 7) ? "YES" : "NO"); */
+}
+
 using namespace std;
 // contest/102/problem/B
 // B. Sum of Digits
