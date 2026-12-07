@@ -26,6 +26,19 @@ int main() {
     else if (need == 10) cout << 15;
     else cout << 4;
 }
+https://codeforces.com/problemset/problem/106/A
+// 106A. Card Game
+using namespace std;
+int main() {
+    char trump; string str, ing, tmp = "6789TJQKA" ; cin >> trump >> str >> ing;
+    char r1 = str[0], s1 = str[1];
+    char r2 = ing[0], s2 = ing[1];
+    bool samesuitwin = (s1 == s2) && (tmp.find(r1) > tmp.find(r2));
+    bool trumpwin = (s1 == trump) && (s2 != trump);
+    cout << ((samesuitwin || trumpwin) ? "YES" : "NO"); /*
+    if(str[1] == ing[1]) cout << ((tmp.find(str[0]) > tmp.find(ing[0])) ? "YES" : "NO");
+    else cout << ((str[1] == trump) ? "YES" : "NO"); */
+}
 using namespace std;
 // contest/102/problem/B
 // B. Sum of Digits
