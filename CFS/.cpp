@@ -53,7 +53,31 @@ int main() {
         if(tmp == 4 || tmp == 7) ++cnt;
     } cout << ((cnt == 4 || cnt == 7) ? "YES" : "NO"); */
 }
-
+http://codeforces.com/problemset/problem/112/A
+// 112A. Petya and Strings
+using namespace std;
+string tpr(string str) {
+    for(int i = 0; i < str.length(); ++i) str[i] = toupper(str[i]);
+    return str;
+}
+int main() {
+    string str, ing; cin >> str >> ing;/*
+    str = tpr(str); ing = tpr(ing); */ /*
+    for(char ch : str) ch = tolower(str);
+    for (char ch : ing) ch = tolower(ing); *//*
+    for(int i = 0; i < strlen(str); ++i) {
+        if(str[i] >= 'A' && str[i] <= 'Z') str[i] += 32;
+        else if(ing[i] >= 'A' && ing[i] <= 'Z') ing[i] += 32;
+    } */ transform(str.begin(), str.end(), str.begin(), ::tolower);
+    transform(ing.begin(), ing.end(), ing.begin(), ::tolower); /*
+    for(int i = 0; i < strlen(str); ++i) {
+        if(str[i] < ing[i]) { cout << -1; return 0; }
+        else if (str[i] > ing[i]) { cout << 1; return 0; }
+    } cout << 0; */
+    if(str.compare(ing) > 0) cout << 1; // if(str > ing) cout << 1;
+    else if(str.compare(ing) < 0) cout << -1; // else if (str < ing) cout << -1;
+    else cout << 0;
+}
 using namespace std;
 // contest/102/problem/B
 // B. Sum of Digits
