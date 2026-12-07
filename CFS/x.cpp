@@ -1233,6 +1233,81 @@ int main() {
         curr = curr - a + b; cap = max(cap, curr);
     } cout << cap;
 }
+https://codeforces.com/problemset/problem/116/B
+// 116B. Little Pigs and Wolves
+using namespace std;
+int main() {
+    int n, m, eaten = 0; if(!(cin >> n >> m)) return 0;
+    vector <string> grid(n);
+    for(int i = 0; i < n; ++i) cin >> grid[i];
+    int res = 0;
+    for(int i = 0; i < n; i++) {
+        for(int j = 0; j < m; j++) {
+            if (grid[i][j] == 'W') {
+                bool hasPig = false;
+                if (i > 0 && grid[i - 1][j] == 'P') hasPig = true;
+            	if (i + 1 < n && grid[i + 1][j] == 'P') hasPig = true;
+            	if (j > 0 && grid[i][j - 1] == 'P') hasPig = true;
+            	if (j + 1 < m && grid[i][j + 1] == 'P') hasPig = true;
+                if (hasPig) ++res;
+            }
+        }
+    } cout << res; /*
+    int dr[4] = {-1, 1, 0, 0}, dc[4] = {0, 0, 1, -1};
+    for(int r = 0; r < n; ++r) {
+        for(int c = 0; c < m; ++c) {
+            if (grid[r][c] == 'P') {
+                for(int d = 0; d < 4; ++d) {
+                    int nr = r + dr[d], nc = c + dc[d];
+                    if(nr >= 0 && nr < n && nc >= 0 && nc < m && grid[nr][nc] == 'W') { grid[nr][nc] = '.'; ++eaten; break; }
+                }
+            }
+        }
+    } cout << eaten; */
+}
+https://codeforces.com/problemset/problem/118/A
+// 118A. String Task
+using namespace std;
+int main() {
+    string str; cin >> str;
+    // transform(str.begin(), str.end(), str.begin(), ::tolower);
+    string vowels = "aeiouy", res = ""; /*
+    for (int i = 0; i < str.size(); ++i) {
+        /* if (str[i] >= 'A' && str[i] <= 'Z') str[i] += 32;
+        if(str[i] != 'a' && str[i] != 'e' && str[i] != 'i' && str[i] != 'o' && str[i] != 'u' && str[i] != 'y') cout << '.' << str[i];
+    } */ for(char ch : str) {
+        char lower = tolower(ch);
+        if (vowels.find(lower) == string::npos) { res += '.'; res += lower; }
+        // if (ch != 'a' && ch != 'o' && ch != 'y' && ch != 'e' && ch != 'u' && ch != 'i') { res += '.'; res += ch; }
+    } cout << res;
+}
+https://codeforces.com/problemset/problem/119/A
+// 119A. Epic Game
+using namespace std;
+// int gcd(int a, int b) { return a ? gcd(b % a, a) : b; }
+int gcd(int x, int y) {
+    while(y != 0) { int z = x % y; x = y; y = z; } return x;
+}
+int main() {
+    int a, b, n; if(!(cin >> a >> b >> n)) return 0;
+    while(true) {
+        int simon = gcd(a, n);
+        if (n < simon) { cout << 1; break; } n -= simon;
+        int antisimon = gcd(b, n);
+        if(n < antisimon) { cout << 0; break; } n -= antisimon;
+    } /* while(true) {
+        n -= gcd(a, n); if(n == 0) { cout << 0; break; }
+        n -= gcd(b, n); if(n == 0) { cout << 1; break;}
+    } */ /* int turn 0; while (n > 0) {
+        n -= gcd(turn ? b : a, n); turn ^= 1;
+    } cout << (turn ? 0 : 1); */ /*
+    bool simon = true; 
+    while (n > 0) {
+        if (simon) n -= gcd(a, n);
+        else n -= gcd(b, n);
+    } simon = !simon; 
+    cout << (simon ? 1 : 0) << endl; */
+}
 // 141A
 using namespace std;
 void AmusingJoke(){
