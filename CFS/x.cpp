@@ -1142,35 +1142,96 @@ int main() {
     if(a.back() == '9') { cout << "GOTO Vasilisa." << endl; return 0; }
     if(b[0] >= '5') a.back() += 1; cout << a;
 }
-// 112A
+https://codeforces.com/problemset/problem/102/B
+// 102B. Sum of Digits
 using namespace std;
-void PetyaString(){
-    string str, tmp; cin >> str >> tmp;
-    transform(str.begin(), str.end(), str.begin(), ::tolower);
-    transform(tmp.begin(), tmp.end(), tmp.begin(), ::tolower);
-    int x = str.compare(tmp);
-    if(x > 0)
-        cout << "1";
-    else if(x < 0)
-        cout << "-1";
-    else
-        cout << "0";
+int digitsum(int val) {
+    int res = 0;
+    while (val > 0) { res += val % 10; val /= 10; } return res;
 }
-// 116A
+int main() {
+    string str; cin >> str; int cnt = 0; /*
+    while(str.size() > 1) { 
+        int res = 0; for (char ch : str) res += ch - '0';
+        str = to_string(res); ++cnt;
+    } */if(str.size() > 1) {
+        int res = 0; cnt = 1;
+        for (char ch : str) res += ch - '0';
+        while (res >= 10) { res = digitsum(res); ++cnt; }
+    } cout << cnt;
+}
+https://codeforces.com/problemset/problem/104/A
+// 104A. Blackjack
 using namespace std;
-void Tram(){
+int main() {
     int n; cin >> n;
-    int ans[n];
-    for(int i = 0; i < n; i++){
+    int need = n - 10;
+    if (need <= 0 || need > 11) cout << 0;
+    else if (need == 10) cout << 15;
+    else cout << 4;
+}
+https://codeforces.com/problemset/problem/106/A
+// 106A. Card Game
+using namespace std;
+int main() {
+    char trump; string str, ing, tmp = "6789TJQKA" ; cin >> trump >> str >> ing;
+    char r1 = str[0], s1 = str[1];
+    char r2 = ing[0], s2 = ing[1];
+    bool samesuitwin = (s1 == s2) && (tmp.find(r1) > tmp.find(r2));
+    bool trumpwin = (s1 == trump) && (s2 != trump);
+    cout << ((samesuitwin || trumpwin) ? "YES" : "NO"); /*
+    if(str[1] == ing[1]) cout << ((tmp.find(str[0]) > tmp.find(ing[0])) ? "YES" : "NO");
+    else cout << ((str[1] == trump) ? "YES" : "NO"); */
+}
+https://codeforces.com/problemset/problem/110/A
+// 110A. Nearly Lucky Number
+using namespace std;
+int main() { 
+    int cnt = 0; string str; if(!(cin >> str)) return 0;
+    // for (char ch : str) { if(ch == '4' || ch == '7') ++cnt;}
+    int x = count(str.begin(), str.end(), '4');
+    int y = count(str.begin(), str.end(), '7');
+    cout << (((x + y) == 4 || (x + y) == 7) ? "YES" : "NO"); /* int n; cin >> n;
+    while(n != 0) {
+        int tmp = n % 10; n /= 10;
+        if(tmp == 4 || tmp == 7) ++cnt;
+    } cout << ((cnt == 4 || cnt == 7) ? "YES" : "NO"); */
+}
+http://codeforces.com/problemset/problem/112/A
+// 112A. Petya and Strings
+using namespace std;
+string tpr(string str) {
+    for(int i = 0; i < str.length(); ++i) str[i] = toupper(str[i]);
+    return str;
+}
+int main() {
+    string str, ing; cin >> str >> ing;/*
+    str = tpr(str); ing = tpr(ing); */ /*
+    for(char ch : str) ch = tolower(str);
+    for (char ch : ing) ch = tolower(ing); *//*
+    for(int i = 0; i < strlen(str); ++i) {
+        if(str[i] >= 'A' && str[i] <= 'Z') str[i] += 32;
+        else if(ing[i] >= 'A' && ing[i] <= 'Z') ing[i] += 32;
+    } */ transform(str.begin(), str.end(), str.begin(), ::tolower);
+    transform(ing.begin(), ing.end(), ing.begin(), ::tolower); /*
+    for(int i = 0; i < strlen(str); ++i) {
+        if(str[i] < ing[i]) { cout << -1; return 0; }
+        else if (str[i] > ing[i]) { cout << 1; return 0; }
+    } cout << 0; */
+    if(str.compare(ing) > 0) cout << 1; // if(str > ing) cout << 1;
+    else if(str.compare(ing) < 0) cout << -1; // else if (str < ing) cout << -1;
+    else cout << 0;
+}
+https://codeforces.com/problemset/problem/116/A?locale=ru
+// 116A. Tram
+using namespace std;
+int main() {
+    int n; if(!(cin >> n)) return 0;
+    int curr = 0, cap = 0;
+    for(int i = 0; i < n; ++i) {
         int a, b; cin >> a >> b;
-        ans[i] = a + b;
-    }
-    int maxi = ans[0];
-    for(int i = 1; i < n; i++){
-        if(ans[i] > maxi)
-            maxi = ans[i];
-    }
-    cout << maxi - 1;
+        curr = curr - a + b; cap = max(cap, curr);
+    } cout << cap;
 }
 // 141A
 using namespace std;
