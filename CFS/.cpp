@@ -1,4 +1,36 @@
 https://codeforces.com/problemset/problem/121/A
+// 121A. Lucky Sum
+using namespace std;
+using ll = long long;
+vector <ll> lucky;
+int main() {
+    ll l, r, res = 0; if(!(cin >> l >> r)) return 0;
+    queue <ll> q; q.push(4); q.push(7);
+    while (!q.empty()) {
+        ll x = q.front(); q.pop();
+        if (x > 1000000000000LL) continue;
+        lucky.push_back(x);
+        q.push(x * 10 + 4); q.push(x * 10 + 7);
+    } sort(lucky.begin(), lucky.end());
+    for(auto x : lucky) {
+        if (l > r) break;
+        if (x < l) continue;
+        ll end = min(r, x); 
+        res += x * (end - l + 1); l = end + 1;
+    } /*
+    vector <ll> vec = {4, 7};
+    for(size_t i = 0; i < vec.size(); ++i) {
+        if(vec[i] <= 1000000000LL) {
+            vec.push_back(vec[i] * 10 + 4);
+            vec.push_back(vec[i] * 10 + 7);
+        }
+    } sort(vec.begin(), vec.end()); ll cur = l;
+    while (cur <= r) {
+        ll k = *lower_bound(vec.begin(), vec.end(), cur); ll end = min(r, k);
+        res += k * (end - cur + 1); cur = end + 1;
+    } */ cout << res;
+}
+https://codeforces.com/problemset/problem/121/A
 // A. Lucky Sum
 using namespace std;
 #define ll long long
