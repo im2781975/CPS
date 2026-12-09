@@ -64,6 +64,14 @@ int main() {
     else if (c4 >= c7) cout << 4 << endl;
     else cout << 7 << endl;
 }
+https://codeforces.com/problemset/problem/124/A
+// 124A. The number of positions
+using namespace std;
+int main() {
+    int n, a, b; cin >> n >> a >> b;
+    cout << min(n - a, b + 1);
+}
+
 https://codeforces.com/problemset/problem/121/A
 // A. Lucky Sum
 using namespace std;
