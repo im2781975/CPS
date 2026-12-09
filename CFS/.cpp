@@ -30,6 +30,30 @@ int main() {
         res += k * (end - cur + 1); cur = end + 1;
     } */ cout << res;
 }
+https://codeforces.com/problemset/problem/122/A
+// 122A. Lucky Division
+using namespace std;
+using ll = long long;
+bool isLucky(ll n) {
+    while (n > 0) {
+        int dig = n % 10;
+        if (dig != 4 && dig != 7) return false;
+        n /= 10;
+    } return true;
+}
+int main() {
+    int n; cin >> n; /*
+    int lucky[] = {4, 7, 44, 47, 74, 77, 444, 447, 474, 477, 744, 747, 774, 777};
+    for(int x : lucky) {
+        if (n % x == 0) { cout << "YES"; return 0;}
+    } cout << "NO"; */ bool tmp = false;
+    for (ll i = 1; i * i <= n; ++i) {
+        if (n % i == 0) {
+            if(isLucky(i) || isLucky(n / i)) tmp = true;
+        }
+    } cout << (tmp ? "YES" : "NO");
+}
+
 https://codeforces.com/problemset/problem/121/A
 // A. Lucky Sum
 using namespace std;
