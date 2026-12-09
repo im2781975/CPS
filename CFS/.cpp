@@ -53,7 +53,17 @@ int main() {
         }
     } cout << (tmp ? "YES" : "NO");
 }
-
+https://codeforces.com/problemset/problem/122/B
+// 122B. Lucky Substring
+using namespace std;
+int main() {
+    string str; cin >> str;
+    int c4 = count(str.begin(), str.end(), '4');
+    int c7 = count(str.begin(), str.end(), '7');
+    if (c4 == 0 && c7 == 0) cout << -1 << endl;
+    else if (c4 >= c7) cout << 4 << endl;
+    else cout << 7 << endl;
+}
 https://codeforces.com/problemset/problem/121/A
 // A. Lucky Sum
 using namespace std;
