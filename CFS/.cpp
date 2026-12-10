@@ -13,6 +13,26 @@ int main() {
     } for(int i = 1; i <= 100; ++i) pair += freq[i] / 2; */
     cout << pair / 2;
 }
+https://codeforces.com/problemset/problem/131/A
+// 131A. cAPS lOCK
+using namespace std;
+int main() {
+    string str; cin >> str; bool flip = true; /*
+    if (all_of(str.begin() + 1, str.end(), ::isupper)) {
+        for (char &ch : str) ch = isupper(ch) ? tolower(ch) : toupper(ch);
+    } */ for(size_t i = 1; i < str.size(); ++i){
+        if(islower(str[i])) { flip = false; break; }
+    } if(flip) {
+        for(char &ch : str) {
+            if(islower(ch)) ch = toupper(ch);
+            else ch = tolower(ch);
+        }
+    } /* int i = 1;
+    while (i < str.size() && isupper(str[i])) ++i;
+    if (i == str.size()) {
+        for (char &ch : str) ch = isupper(ch) ? tolower(ch) : toupper(ch);
+    } */ cout << str;
+}
 
 https://codeforces.com/problemset/problem/127/B
 using namespace std;
