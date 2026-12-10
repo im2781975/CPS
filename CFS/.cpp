@@ -1,4 +1,20 @@
 https://codeforces.com/problemset/problem/127/B
+// 127B. Canvas Frames
+using namespace std;
+int main() {
+    int n, pair = 0; cin >> n;
+    map <int, int> mp;
+    while (n--) {
+        int x; cin >> x; mp[x]++;
+    } for(auto &p : mp) pair += p.second / 2;
+    /* int freq[101] = {0};
+    for(int i = 0; i < n; ++i) {
+        int val; cin >> val; freq[val]++;
+    } for(int i = 1; i <= 100; ++i) pair += freq[i] / 2; */
+    cout << pair / 2;
+}
+
+https://codeforces.com/problemset/problem/127/B
 using namespace std;
 #define ll long long
 #define vl vector<ll>
