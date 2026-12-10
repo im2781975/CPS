@@ -1308,6 +1308,79 @@ int main() {
     } simon = !simon; 
     cout << (simon ? 1 : 0) << endl; */
 }
+https://codeforces.com/problemset/problem/121/A
+// 121A. Lucky Sum
+using namespace std;
+using ll = long long;
+vector <ll> lucky;
+int main() {
+    ll l, r, res = 0; if(!(cin >> l >> r)) return 0;
+    queue <ll> q; q.push(4); q.push(7);
+    while (!q.empty()) {
+        ll x = q.front(); q.pop();
+        if (x > 1000000000000LL) continue;
+        lucky.push_back(x);
+        q.push(x * 10 + 4); q.push(x * 10 + 7);
+    } sort(lucky.begin(), lucky.end());
+    for(auto x : lucky) {
+        if (l > r) break;
+        if (x < l) continue;
+        ll end = min(r, x); 
+        res += x * (end - l + 1); l = end + 1;
+    } /*
+    vector <ll> vec = {4, 7};
+    for(size_t i = 0; i < vec.size(); ++i) {
+        if(vec[i] <= 1000000000LL) {
+            vec.push_back(vec[i] * 10 + 4);
+            vec.push_back(vec[i] * 10 + 7);
+        }
+    } sort(vec.begin(), vec.end()); ll cur = l;
+    while (cur <= r) {
+        ll k = *lower_bound(vec.begin(), vec.end(), cur); ll end = min(r, k);
+        res += k * (end - cur + 1); cur = end + 1;
+    } */ cout << res;
+}
+https://codeforces.com/problemset/problem/122/A
+// 122A. Lucky Division
+using namespace std;
+using ll = long long;
+bool isLucky(ll n) {
+    while (n > 0) {
+        int dig = n % 10;
+        if (dig != 4 && dig != 7) return false;
+        n /= 10;
+    } return true;
+}
+int main() {
+    int n; cin >> n; /*
+    int lucky[] = {4, 7, 44, 47, 74, 77, 444, 447, 474, 477, 744, 747, 774, 777};
+    for(int x : lucky) {
+        if (n % x == 0) { cout << "YES"; return 0;}
+    } cout << "NO"; */ bool tmp = false;
+    for (ll i = 1; i * i <= n; ++i) {
+        if (n % i == 0) {
+            if(isLucky(i) || isLucky(n / i)) tmp = true;
+        }
+    } cout << (tmp ? "YES" : "NO");
+}
+https://codeforces.com/problemset/problem/122/B
+// 122B. Lucky Substring
+using namespace std;
+int main() {
+    string str; cin >> str;
+    int c4 = count(str.begin(), str.end(), '4');
+    int c7 = count(str.begin(), str.end(), '7');
+    if (c4 == 0 && c7 == 0) cout << -1 << endl;
+    else if (c4 >= c7) cout << 4 << endl;
+    else cout << 7 << endl;
+}
+https://codeforces.com/problemset/problem/124/A
+// 124A. The number of positions
+using namespace std;
+int main() {
+    int n, a, b; cin >> n >> a >> b;
+    cout << min(n - a, b + 1);
+}
 // 141A
 using namespace std;
 void AmusingJoke(){
