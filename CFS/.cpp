@@ -237,68 +237,6 @@ https://codeforces.com/problemset/problem/122/B
 using namespace std;
 #define ll long long
 #define all(x) (x).begin(), (x).end()
-#define str string
-int main() {
-    str s; cin >> s;
-    ll c4 = count(all(s), '4');
-    ll c7 = count(all(s), '7');
-    if (c4 == 0 && c7 == 0) cout << -1;
-    else if (c4 >= c7) cout << 4;
-    else cout << 7;
-}
-https://codeforces.com/problemset/problem/122/C
-using namespace std;
-#define ll long long
-#define vl vector<ll>
-#define all(x) (x).begin(), (x).end()
-const ll mod = 1e10; 
-vl lucky;
-ll NthLuckyNumber(ll n) {
-    string res = "";
-    while (n >= 1) {
-        if (n & 1) {  // odd
-            res.push_back('4');
-            n = (n - 1) / 2;
-        } else {  // even
-            res.push_back('7');
-            n = (n - 2) / 2;
-        }
-    }
-    reverse(all(res));
-    stringstream ss(res);
-    ll ret = 0;
-    ss >> ret;
-    return ret;
-}
-void generateLuckyNumbers() {
-    ll i = 1;
-    while (true) {
-        ll num = NthLuckyNumber(i);
-        if (num > mod) break;
-        lucky.push_back(num);
-        i++;
-    }
-    sort(all(lucky)); 
-}
-int main() {
-    ll l, r;
-    cin >> l >> r;
-    ll sum = 0;
-    while (l <= r) {
-        ll it = *lower_bound(all(lucky), l);
-        sum += (min(it, r) - l + 1) * it;
-        l = it + 1;
-    }
-    cout << sum;
-}
-https://codeforces.com/problemset/problem/124/A
-using namespace std;
-int main(){
-    long long int n,a,b;
-    cin>>n>>a>>b;
-    cout<<n+1-max(a+1,n-b);
-    return 0;
-}
 https://codeforces.com/problemset/problem/127/B
 using namespace std;
 #define ll long long
