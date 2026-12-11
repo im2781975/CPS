@@ -46,7 +46,28 @@ int main() {
         if(ch == 'H' || ch == 'Q' || ch == '9'){ cout << "YES"; return 0;}
     } cout << "NO";
 }
-
+https://codeforces.com/problemset/problem/133/B
+// 133B. Unary
+using namespace std;
+int main() {
+    string str; cin >> str;
+    const string cmd = "><+-.,[]";
+    const int x = 1000003; long long res = 0;
+    // for (char ch : str) res = (res * 16 + 8 + cmd.find(ch)) % x;
+    for (char ch : str) {
+        int val = 0;
+        switch(ch) {
+            case '>': val = 8; break;
+            case '<': val = 9; break;
+            case '+': val = 10; break;
+            case '-': val = 11; break;
+            case '.': val = 12; break;
+            case ',': val = 13; break;
+            case '[': val = 14; break;
+            case ']': val = 15; break;
+        } res = (res * 16 + val) % x;
+    } cout << res;
+}
 https://codeforces.com/problemset/problem/133/B
 using namespace std;
 int main() {
