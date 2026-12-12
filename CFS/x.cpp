@@ -1381,6 +1381,77 @@ int main() {
     int n, a, b; cin >> n >> a >> b;
     cout << min(n - a, b + 1);
 }
+https://codeforces.com/problemset/problem/127/B
+// 127B. Canvas Frames
+using namespace std;
+int main() {
+    int n, pair = 0; cin >> n;
+    map <int, int> mp;
+    while (n--) {
+        int x; cin >> x; mp[x]++;
+    } for(auto &p : mp) pair += p.second / 2;
+    /* int freq[101] = {0};
+    for(int i = 0; i < n; ++i) {
+        int val; cin >> val; freq[val]++;
+    } for(int i = 1; i <= 100; ++i) pair += freq[i] / 2; */
+    cout << pair / 2;
+}
+https://codeforces.com/problemset/problem/131/A
+// 131A. cAPS lOCK
+using namespace std;
+int main() {
+    string str; cin >> str; bool flip = true; /*
+    if (all_of(str.begin() + 1, str.end(), ::isupper)) {
+        for (char &ch : str) ch = isupper(ch) ? tolower(ch) : toupper(ch);
+    } */ for(size_t i = 1; i < str.size(); ++i){
+        if(islower(str[i])) { flip = false; break; }
+    } if(flip) {
+        for(char &ch : str) {
+            if(islower(ch)) ch = toupper(ch);
+            else ch = tolower(ch);
+        }
+    } /* int i = 1;
+    while (i < str.size() && isupper(str[i])) ++i;
+    if (i == str.size()) {
+        for (char &ch : str) ch = isupper(ch) ? tolower(ch) : toupper(ch);
+    } */ cout << str;
+}
+https://codeforces.com/problemset/problem/133/A
+// 133A. HQ9+
+using namespace std;
+int main() {
+    string str; cin >> str; /*
+    if (str.find_first_of("HQ9") != string::npos)    cout << "YES" << endl;
+    else    cout << "NO" << endl; */ /*
+    if (str.find('H') != string::npos || str.find('Q') != string::npos || str.find('9') != string::npos) cout << "YES";
+    else cout << "NO"; */
+    for(char ch : str) {
+        if(ch == 'H' || ch == 'Q' || ch == '9'){ cout << "YES"; return 0;}
+    } cout << "NO";
+}
+https://codeforces.com/problemset/problem/133/B
+// 133B. Unary
+using namespace std;
+int main() {
+    string str; cin >> str;
+    const string cmd = "><+-.,[]";
+    const int x = 1000003; long long res = 0;
+    // for (char ch : str) res = (res * 16 + 8 + cmd.find(ch)) % x;
+    for (char ch : str) {
+        int val = 0;
+        switch(ch) {
+            case '>': val = 8; break;
+            case '<': val = 9; break;
+            case '+': val = 10; break;
+            case '-': val = 11; break;
+            case '.': val = 12; break;
+            case ',': val = 13; break;
+            case '[': val = 14; break;
+            case ']': val = 15; break;
+        } res = (res * 16 + val) % x;
+    } cout << res;
+}
+
 // 141A
 using namespace std;
 void AmusingJoke(){
