@@ -1,3 +1,15 @@
+https://codeforces.com/problemset/problem/136/A
+// 136A. Presents
+using namespace std;
+int main() {
+    int n; if(!(cin >> n)) return 0;
+    vector <int> arr(n + 1), inv(n + 1);
+    for(int i = 1; i <= n; ++i) { int x; cin >> x; arr[x] = i; }
+    for(int i = 1; i <= n; ++i) cout << arr[i] << (i == n ? '\n' : ' ');
+    /* for(int i = 0; i < n; ++i) { cin >> arr[i]; inv[arr[i] - 1] = i + 1; }
+    for(int i = 0; i < n; ++i) { cout << inv[i] << " ";  */ 
+}
+
 using namespace std;
 http://codeforces.com/contest/136/problem/A
 // A. Presents
