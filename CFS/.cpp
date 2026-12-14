@@ -60,6 +60,20 @@ int main() {
     if(maxidx > minidx) --res;
     cout << res;
 }
+https://codeforces.com/problemset/problem/145/A
+// 145A. Lucky Conversion
+using namespace std;
+int main() {
+    string a, b; if(!(cin >> a >> b)) return 0;
+    int cnt47 = 0, cnt74 = 0;
+    for(size_t i = 0; i < a.size(); ++i) {
+        if(a[i] == '4' && b[i] == '7') cnt47++;
+        else if(a[i] == '7' && b[i] == '4') cnt74++; /*
+        if(a[i] != b[i]) {
+            if(a[i] == '4') cnt47++; else if(a[i] == '7') cnt74++;
+        } */
+    } cout << max(cnt47, cnt74);
+}
 
 using namespace std;
 http://codeforces.com/contest/136/problem/A
