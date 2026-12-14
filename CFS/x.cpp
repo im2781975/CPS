@@ -1451,56 +1451,127 @@ int main() {
         } res = (res * 16 + val) % x;
     } cout << res;
 }
-
-// 141A
+https://codeforces.com/problemset/problem/136/A
+// 136A. Presents
 using namespace std;
-void AmusingJoke(){
-    string a, b, c, str = " ";
-    cin >> a >> b >> c;
-    str = a + b;
-    if(str.size() > c.size()){
-        cout << "No";
-        return 0;
-    }
-    sort(c.begin(), c.end());
-    sort(str.begin(), str.end());
-    //(str == c) ? cout << "Yes" : cout << "No";
+int main() {
+    int n; if(!(cin >> n)) return 0;
+    vector <int> arr(n + 1), inv(n + 1);
+    for(int i = 1; i <= n; ++i) { int x; cin >> x; arr[x] = i; }
+    for(int i = 1; i <= n; ++i) cout << arr[i] << (i == n ? '\n' : ' ');
+    /* for(int i = 0; i < n; ++i) { cin >> arr[i]; inv[arr[i] - 1] = i + 1; }
+    for(int i = 0; i < n; ++i) { cout << inv[i] << " ";  */ 
+}
+https://codeforces.com/problemset/problem/137/B
+// 137B. Permutation
+using namespace std;
+int main() {
+    int n, cnt = 0; cin >> n;
+    vector <bool> vis (n + 1, false);
+    // set <int> st;
+    for(int i = 0; i < n; ++i) {
+        int x; cin >> x;
+        if(x >= 1 && x <= n) vis[x] = true;
+        // st.insert(x);
+    } for(int i = 1; i <= n; ++i) {
+        if(!vis[i]) ++cnt;
+    } cout << cnt; // cout << n - st.size();
+}
+https://codeforces.com/problemset/problem/141/A
+// 141A. Amusing Joke
+using namespace std;
+int main() {
+    string str, ing, pile; cin >> str >> ing >> pile;
+    string res = str + ing;
+    int cnt[26] = {0};
+    for(char ch : res) cnt[ch - 'A']++;
+    for(char ch : pile) cnt[ch - 'A']--;
+    for(int x : cnt) {
+        if(x != 0) { cout << "NO"; return 0;}
+    } cout << "YES"; /*
+    sort(res.begin(), res.end());
+    sort(pile.begin(), pile.end());
     int arr[26] = {0}, tmp[26] = {0};
-    for(int i = 0; i < str.size(); i++)
-        arr[str[i] - 'A']++;
-    for(int i = 0; i < c.size(); i++)
-        tmp[c[i] - 'A']++;
-    for(int i = 0; i < 26; i++){
-        if(arr[i] != tmp[i]){
-            cout << "No";
-            return 0;
-        }
-    }
-    cout << "Yes";
+    for(int i = 0; i < res.size(); ++i) arr[res[i] - 'A']++;
+    for(int i = 0; i < pile.size(); ++i) tmp[pile[i] - 'A']++;
+    for(int i = 0; i < 26; ++i) {
+        if(arr[i] != tmp[i]) { cout << "NO"; return 0; }
+    } cout << "YES"; */
+    cout << (res == pile ? "YES" : "NO");
 }
-// 146A
+https://codeforces.com/problemset/problem/144/A
+// 144A. Arrival of the General
 using namespace std;
-void LuckyTicket(){
-    int n, sum1 = 0, sum2 = 0;
-    string str; cin >> n >> str;
-    for(int i = 0; i < n / 2; i++){
-        if(str[i] == '7' || str[i] == '4')
-            sum1 += str[i] - '0';
-        else{
-            cout << "No";
-            return 0;
-        }
-    }
-    for(int i = n - 1; i >= n / 2; i--){
-        if(str[i] == '7' || str[i] == '4')
-            sum2 += str[i] - '0';
-        else{
-            cout << "No";
-            return 0;
-        }
-    }
-    (sum1 == sum2) ? cout << "Yes" : cout << "No";
+int main() {
+    int n; cin >> n; vector <int> arr(n);
+    int mx = INT_MIN, mn = INT_MAX, maxidx = 0, minidx = 0;
+    for(int i = 0; i < n; ++i) {
+        cin >> arr[i];
+        if(arr[i] > mx) { mx = arr[i]; maxidx = i;}
+        if(arr[i] <= mn) { mn = arr[i]; minidx = i;}
+    } int res = maxidx + (n - 1 - minidx);
+    if(maxidx > minidx) --res;
+    cout << res;
 }
+https://codeforces.com/problemset/problem/145/A
+// 145A. Lucky Conversion
+using namespace std;
+int main() {
+    string a, b; if(!(cin >> a >> b)) return 0;
+    int cnt47 = 0, cnt74 = 0;
+    for(size_t i = 0; i < a.size(); ++i) {
+        if(a[i] == '4' && b[i] == '7') cnt47++;
+        else if(a[i] == '7' && b[i] == '4') cnt74++; /*
+        if(a[i] != b[i]) {
+            if(a[i] == '4') cnt47++; else if(a[i] == '7') cnt74++;
+        } */
+    } cout << max(cnt47, cnt74);
+}
+https://codeforces.com/problemset/problem/146/A
+// 146A. Lucky Ticket
+using namespace std;
+int main() {
+    int n; string str; cin >> n >> str;
+    int balance = 0;
+    for(int i = 0; i < n; ++i) {
+        if(str[i] != '4' && str[i] != '7') {cout << "NO"; return 0; }
+        int digit = str[i] - '0';
+    	balance += (i < n / 2) ? digit : -digit;
+    } cout << (balance == 0 ? "YES" : "NO");
+    /* int half = n / 2, left = 0, right = 0;
+    for(int i = 0; i < n; ++i) {
+        left[i] = str[i] - '0';
+        right[i] = str[half + i] - '0';
+    } cout << (left == right ? "YES" : "NO"); */
+}
+https://codeforces.com/problemset/problem/146/B
+// 146B. Lucky Mask
+using namespace std;
+int getmask(int x) {
+    int mask = 0, mult = 1;
+    while(x > 0) {
+        int dig = x % 10;
+        if(dig == 4 || dig == 7) { mask += dig * mult; mult *= 10;}
+        x /= 10;
+    } return mask;
+}
+int main() {
+    int a, b; if(cin >> a >> b) {
+        int c = a + 1;
+        while(getmask(c) != b) c++;
+        cout << c;
+    }
+}
+https://codeforces.com/problemset/problem/148/A
+// 148A. Insomnia cure
+using namespace std;
+int main() {
+    int damaged = 0, k, l, m, n, d; cin >> k >> l >> m >> n >> d;
+    for(int i = 1; i <= d; ++i) {
+        if(i % k == 0 || i % l == 0 || i % m == 0 || i % n == 0) ++damaged;
+    } cout << damaged;
+}
+
 // 155A
 using namespace std;
 void loveUsername(){
