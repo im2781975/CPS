@@ -9,6 +9,21 @@ int main() {
     /* for(int i = 0; i < n; ++i) { cin >> arr[i]; inv[arr[i] - 1] = i + 1; }
     for(int i = 0; i < n; ++i) { cout << inv[i] << " ";  */ 
 }
+https://codeforces.com/problemset/problem/137/B
+// 137B. Permutation
+using namespace std;
+int main() {
+    int n, cnt = 0; cin >> n;
+    vector <bool> vis (n + 1, false);
+    // set <int> st;
+    for(int i = 0; i < n; ++i) {
+        int x; cin >> x;
+        if(x >= 1 && x <= n) vis[x] = true;
+        // st.insert(x);
+    } for(int i = 1; i <= n; ++i) {
+        if(!vis[i]) ++cnt;
+    } cout << cnt; // cout << n - st.size();
+}
 
 using namespace std;
 http://codeforces.com/contest/136/problem/A
