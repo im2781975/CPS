@@ -74,6 +74,23 @@ int main() {
         } */
     } cout << max(cnt47, cnt74);
 }
+https://codeforces.com/problemset/problem/146/A
+// 146A. Lucky Ticket
+using namespace std;
+int main() {
+    int n; string str; cin >> n >> str;
+    int balance = 0;
+    for(int i = 0; i < n; ++i) {
+        if(str[i] != '4' && str[i] != '7') {cout << "NO"; return 0; }
+        int digit = str[i] - '0';
+    	balance += (i < n / 2) ? digit : -digit;
+    } cout << (balance == 0 ? "YES" : "NO");
+    /* int half = n / 2, left = 0, right = 0;
+    for(int i = 0; i < n; ++i) {
+        left[i] = str[i] - '0';
+        right[i] = str[half + i] - '0';
+    } cout << (left == right ? "YES" : "NO"); */
+}
 
 using namespace std;
 http://codeforces.com/contest/136/problem/A
