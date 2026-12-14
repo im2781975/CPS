@@ -38,13 +38,20 @@ int main() {
     } cout << "YES"; /*
     sort(res.begin(), res.end());
     sort(pile.begin(), pile.end());
-    cout << (res == pile ? "YES" : "NO"); */
+    int arr[26] = {0}, tmp[26] = {0};
+    for(int i = 0; i < res.size(); ++i) arr[res[i] - 'A']++;
+    for(int i = 0; i < pile.size(); ++i) tmp[pile[i] - 'A']++;
+    for(int i = 0; i < 26; ++i) {
+        if(arr[i] != tmp[i]) { cout << "NO"; return 0; }
+    } cout << "YES"; */
+    cout << (res == pile ? "YES" : "NO");
 }
 
 using namespace std;
 http://codeforces.com/contest/136/problem/A
 // A. Presents
-int main() {
+int ma
+in() {
 	 string s1,s2; cin >> s1 >> s2;
 	 if(s1 == s2) cout << "-1";
 	 else
