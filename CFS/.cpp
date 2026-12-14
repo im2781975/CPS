@@ -91,7 +91,15 @@ int main() {
         right[i] = str[half + i] - '0';
     } cout << (left == right ? "YES" : "NO"); */
 }
-
+https://codeforces.com/problemset/problem/148/A
+// 148A. Insomnia cure
+using namespace std;
+int main() {
+    int damaged = 0, k, l, m, n, d; cin >> k >> l >> m >> n >> d;
+    for(int i = 1; i <= d; ++i) {
+        if(i % k == 0 || i % l == 0 || i % m == 0 || i % n == 0) ++damaged;
+    } cout << damaged;
+}
 using namespace std;
 http://codeforces.com/contest/136/problem/A
 // A. Presents
