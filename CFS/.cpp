@@ -46,6 +46,20 @@ int main() {
     } cout << "YES"; */
     cout << (res == pile ? "YES" : "NO");
 }
+https://codeforces.com/problemset/problem/144/A
+// 144A. Arrival of the General
+using namespace std;
+int main() {
+    int n; cin >> n; vector <int> arr(n);
+    int mx = INT_MIN, mn = INT_MAX, maxidx = 0, minidx = 0;
+    for(int i = 0; i < n; ++i) {
+        cin >> arr[i];
+        if(arr[i] > mx) { mx = arr[i]; maxidx = i;}
+        if(arr[i] <= mn) { mn = arr[i]; minidx = i;}
+    } int res = maxidx + (n - 1 - minidx);
+    if(maxidx > minidx) --res;
+    cout << res;
+}
 
 using namespace std;
 http://codeforces.com/contest/136/problem/A
