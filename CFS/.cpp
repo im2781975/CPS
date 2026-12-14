@@ -1,4 +1,3 @@
-http
 using namespace std;
 http://codeforces.com/contest/155/problem/A
 // A. I_love_%username%
