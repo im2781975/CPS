@@ -24,6 +24,22 @@ int main() {
         if(!vis[i]) ++cnt;
     } cout << cnt; // cout << n - st.size();
 }
+https://codeforces.com/problemset/problem/141/A
+// 141A. Amusing Joke
+using namespace std;
+int main() {
+    string str, ing, pile; cin >> str >> ing >> pile;
+    string res = str + ing;
+    int cnt[26] = {0};
+    for(char ch : res) cnt[ch - 'A']++;
+    for(char ch : pile) cnt[ch - 'A']--;
+    for(int x : cnt) {
+        if(x != 0) { cout << "NO"; return 0;}
+    } cout << "YES"; /*
+    sort(res.begin(), res.end());
+    sort(pile.begin(), pile.end());
+    cout << (res == pile ? "YES" : "NO"); */
+}
 
 using namespace std;
 http://codeforces.com/contest/136/problem/A
