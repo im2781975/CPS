@@ -91,6 +91,24 @@ int main() {
         right[i] = str[half + i] - '0';
     } cout << (left == right ? "YES" : "NO"); */
 }
+https://codeforces.com/problemset/problem/146/B
+// 146B. Lucky Mask
+using namespace std;
+int getmask(int x) {
+    int mask = 0, mult = 1;
+    while(x > 0) {
+        int dig = x % 10;
+        if(dig == 4 || dig == 7) { mask += dig * mult; mult *= 10;}
+        x /= 10;
+    } return mask;
+}
+int main() {
+    int a, b; if(cin >> a >> b) {
+        int c = a + 1;
+        while(getmask(c) != b) c++;
+        cout << c;
+    }
+}
 https://codeforces.com/problemset/problem/148/A
 // 148A. Insomnia cure
 using namespace std;
