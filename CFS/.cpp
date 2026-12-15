@@ -1,3 +1,16 @@
+https://codeforces.com/problemset/problem/155/A
+// 155A. I_love_%username%
+using namespace std;
+int main() {
+    int n, first; cin >> n >> first;
+    int best = first, worst = first, amazing = 0;
+    for(int i = 1; i < n; ++i) {
+        int score; cin >> score;
+        if(score > best){ best = score; ++amazing; }
+        else if(score < worst){ worst = score; ++amazing; }
+    } cout << amazing;
+}
+
 using namespace std;
 http://codeforces.com/contest/155/problem/A
 // A. I_love_%username%
