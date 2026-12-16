@@ -10,6 +10,29 @@ int main() {
         else if(score < worst){ worst = score; ++amazing; }
     } cout << amazing;
 }
+https://codeforces.com/problemset/problem/155/B
+// 155B. Combination
+using namespace std;
+using ll = long long;
+int main() {
+    int n; if(!(cin >> n)) return 0;
+    ll play = 1, score = 0; vector <ll> vec;
+    while(n--) {
+        int a, b; cin >> a >> b;
+        if(b > 0) { score += a; play += b - 1;}
+        else vec.push_back(a);
+    } sort(vec.rbegin(), vec.rend());
+    for(int i = 0; i < vec.size() && i < play; ++i) score += vec[i]; /*
+    vector <pair <int, int>> cards(n);
+    for(int i = 0; i < n; ++i) {
+        int a, b; cin >> a >> b;
+        cards[i] = {b, a};
+    } sort(cards.begin(), cards.end(), greater<pair <int, int>>());
+    for(int i = 0; i < n && play > 0; ++i) {
+        --play; score += cards[i].second;
+        play += cards[i].first;
+    } */ cout << score;
+}
 
 using namespace std;
 http://codeforces.com/contest/155/problem/A
