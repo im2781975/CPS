@@ -44,6 +44,22 @@ int main() {
         if(arr[i] >= arr[k - 1] && arr[i] > 0) cnt++;
     } cout << cnt;
 }
+https://codeforces.com/contest/158/problem/B
+// 158B. Taxi
+using namespace std;
+int main() {
+    int n; cin >> n;
+    int c[5] = {0};
+    for(int i = 0; i < n; ++i) { int sd; cin >> sd; c[sd]++; }
+    int taxis = c[4] + c[3] + c[2] / 2;
+    int rem = max(0, c[1] - c[3]);
+    if(c[2] % 2 == 1) { taxis += 1; rem = max(0, rem - 2); }
+    taxis += (rem + 3) / 4; /*
+    int taxis = c[4] + c[3] + (c[2] + 1) / 2;
+    int rem = c[1] - c[3] - 2 * (c[2] % 2);
+    if (rem > 0) taxis += (rem + 3) / 4; */
+    cout << taxis;
+}
 
 using namespace std;
 http://codeforces.com/contest/155/problem/A
