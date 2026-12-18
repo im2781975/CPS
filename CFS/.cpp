@@ -78,6 +78,26 @@ int main() {
         if(mine > sum - mine) break;
     } cout << cnt;
 }
+https://codeforces.com/problemset/problem/165/B
+// 165B. Burning Midnight Oil
+using namespace std;
+using ll = long long;
+ll fc(ll v, ll k) {
+    ll sum = 0; for(; v > 0; v /= k) sum += v;
+    return sum;
+}
+int main() {
+    ll n, k; cin >> n >> k; ll lo = 1, hi = n;
+    while(lo < hi) {
+        ll mid = (lo + hi) / 2; /*
+        if(fc(mid, k) >= n) hi = mid;
+        else lo = mid + 1; */
+        ll total = 0, cur = mid;
+        while(cur > 0) { total += cur; cur /= k; }
+        if(total >= n) hi = mid;
+        else lo = mid + 1;
+    } cout << lo;
+}
 
 using namespace std;
 http://codeforces.com/contest/155/problem/A
