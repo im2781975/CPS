@@ -60,6 +60,24 @@ int main() {
     if (rem > 0) taxis += (rem + 3) / 4; */
     cout << taxis;
 }
+https://codeforces.com/problemset/problem/160/A
+// 160A. Twins
+using namespace std;
+int main() {
+    int n, sum = 0; cin >> n; vector <int> arr(n);
+    for(int i = 0; i < n; ++i) { cin >> arr[i]; sum += arr[i]; }
+    // int sum = accumulate(arr.begin(), arr.end(), 0);
+    sort(arr.begin(), arr.end(), greater <int>());
+    /* sort(arr.rbegin(), arr.rend()); int res = 0;
+    for(int i = 0; i < n; ++i) {
+        res += arr[i];
+        if(2 * res > sum) { cout << i + 1; return 0;}
+    } */ int mine = 0, cnt = 0;
+    for(int val : arr) {
+        mine += val; cnt++;
+        if(mine > sum - mine) break;
+    } cout << cnt;
+}
 
 using namespace std;
 http://codeforces.com/contest/155/problem/A
