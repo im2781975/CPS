@@ -111,6 +111,20 @@ int main() {
         else return a.second < b.second;
     }); cout << count(teams.begin(), teams.end(), teams[k - 1]);
 }
+https://codeforces.com/problemset/problem/171/A
+using namespace std;
+int main() {
+    string a, b; cin >> a >> b;
+    reverse(b.begin(), b.end());
+    cout << stoll(a) + stoll(b) << endl;
+}
+https://codeforces.com/problemset/problem/171/B
+using namespace std;
+int main() { int n; cin >> n; cout << 6 * n * (n - 1) + 1;}
+https://codeforces.com/problemset/problem/171/D
+using namespace std;
+int main() { int n; cin >> n; cout << (n % 5) % 3 + 1;}
+
 using namespace std;
 http://codeforces.com/contest/155/problem/A
 // A. I_love_%username%
