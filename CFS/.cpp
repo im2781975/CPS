@@ -98,7 +98,19 @@ int main() {
         else lo = mid + 1;
     } cout << lo;
 }
-
+https://codeforces.com/problemset/problem/166/A
+// 166A. Rank List
+using namespace std;
+int main() {
+    int n, k; cin >> n >> k;
+    vector <pair <int, int>> teams(n);
+    for(int i = 0; i < n; i++) {
+        int p, t; cin >> p >> t; teams[i] = {p, t};
+    } sort(teams.begin(), teams.end(), [](const auto &a, const auto &b){
+        if(a.first != b.first) return a.first > b.first;
+        else return a.second < b.second;
+    }); cout << count(teams.begin(), teams.end(), teams[k - 1]);
+}
 using namespace std;
 http://codeforces.com/contest/155/problem/A
 // A. I_love_%username%
