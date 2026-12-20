@@ -119,9 +119,11 @@ int main() {
     cout << stoll(a) + stoll(b) << endl;
 }
 https://codeforces.com/problemset/problem/171/B
+// 171B. Star
 using namespace std;
 int main() { int n; cin >> n; cout << 6 * n * (n - 1) + 1;}
 https://codeforces.com/problemset/problem/171/D
+// 171D. Broken checker
 using namespace std;
 int main() { int n; cin >> n; cout << (n % 5) % 3 + 1;}
 https://codeforces.com/problemset/problem/177/A1
