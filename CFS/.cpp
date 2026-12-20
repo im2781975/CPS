@@ -124,7 +124,31 @@ int main() { int n; cin >> n; cout << 6 * n * (n - 1) + 1;}
 https://codeforces.com/problemset/problem/171/D
 using namespace std;
 int main() { int n; cin >> n; cout << (n % 5) % 3 + 1;}
-
+https://codeforces.com/problemset/problem/177/A1
+// 177A1. Good Matrix Elements
+using namespace std;
+int main() {
+    int n; cin >> n;
+    int total = 0, mid = n / 2;
+    for(int r = 0; r < n; ++r) {
+        for(int c = 0; c < n; ++c) {
+            int val; cin >> val;
+            if(r == c || r + c == n - 1 || r == mid || c == mid) total += val;
+        }
+    } cout << total;
+}
+https://codeforces.com/problemset/problem/181/A
+// 181A. Series of Crimes
+using namespace std;
+int main() {
+    int n, m, row = 0, col = 0; cin >> n >> m;
+    for(int r = 1; r <= n; ++r) {
+        string str; cin >> str;
+        for(int c = 1; c <= m; ++c) {
+            if(str[c - 1] == '*') { row ^= r; col ^= c; }
+        }
+    } cout << row << " " << col;
+}
 using namespace std;
 http://codeforces.com/contest/155/problem/A
 // A. I_love_%username%
