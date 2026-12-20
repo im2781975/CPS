@@ -112,6 +112,7 @@ int main() {
     }); cout << count(teams.begin(), teams.end(), teams[k - 1]);
 }
 https://codeforces.com/problemset/problem/171/A
+// 171A. Mysterious numbers - 1
 using namespace std;
 int main() {
     string a, b; cin >> a >> b;
