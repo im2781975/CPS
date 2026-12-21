@@ -94,6 +94,26 @@ int main() {
         if(ht[i] > ht[i - 1] + 1 && ht[i] > ht[i + 1] + 1){ --ht[i]; --k; }
     } for(int i = 0; i < sum; i++) cout << ht[i] << " ";
 }
+https://codeforces.com/problemset/problem/222/B
+// 222B. Cosmic Tables
+using namespace std;
+int main() {
+    int n, m, k; cin >> n >> m >> k;
+    vector <int> rp(n + 1), cp(m + 1);
+    for(int i = 1; i <= n; ++i) rp[i] = i;
+    for(int j = 1; j <= m; ++j) cp[j] = j;
+    vector <int> gp((n + 1) * (m + 1));
+    int w = m + 1;
+    for(int i = 1; i <= n; ++i) {
+        for(int j = 1; j <= m; ++j) cin >> gp[i * w + j];
+    } string res = "";
+    while(k--) {
+        char op; int x, y; cin >> op >> x >> y;
+        if(op == 'r') swap(rp[x], rp[y]);
+        else if(op == 'c') swap(cp[x], cp[y]);
+        else { res += to_string(gp[rp[x] * w + cp[y]]); res += '\n';}
+    } cout << res;
+}
 
 using namespace std;
 http://codeforces.com/problemset/problem/200/B
