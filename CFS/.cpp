@@ -152,6 +152,22 @@ int main() {
         }
     } cout << row << " " << col;
 }
+https://codeforces.com/problemset/problem/189/A
+// 189A. Cut Ribbon
+using namespace std;
+int main() {
+    int n, a, b, c; cin >> n >> a >> b >> c;
+    const int neg = -1e9;
+    vector <int> dp(n + 1, neg); dp[0] = 0;
+    int pieces[3] = {a, b, c};
+    for(int i = 1; i <= n; ++i) {
+        for(int x : pieces) {
+            if(i >= x && dp[i - x] != neg)
+                dp[i] = max(dp[i], dp[i - x] + 1);
+        }
+    } cout << dp[n];
+}
+
 using namespace std;
 http://codeforces.com/contest/155/problem/A
 // A. I_love_%username%
