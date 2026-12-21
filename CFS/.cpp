@@ -25,7 +25,29 @@ int main() {
         if(subseq == rev) res = max(res, subseq);
     } cout << res; */
 }
-
+https://codeforces.com/problemset/problem/208/A
+// 208A. Dubstep
+using namespace std;
+int main() {
+    string str, res = ""; cin >> str; 
+    bool space = false; /* size_t pos = 0;
+    while(pos < str.length()) {
+        if(str.substr(pos, 3) == "WUB") {
+            pos += 3;
+            if (!res.empty() && res.back() != ' ')    res += ' ';
+        } else { res += str[pos]; pos++;}
+    }
+    if (!res.empty() && res.front() == ' ')    res.erase(0, 1);
+    if (!res.empty() && res.back() == ' ')    res.pop_back(); */
+    for(size_t i = 0; i < str.size(); ++i) {
+        if(i + 2 < str.size() && str[i] == 'W' && str[i + 1] == 'U' && str[i + 2] == 'B') {
+            if(space) { res.push_back(' '); space = false; } i += 2;
+        } else {
+            res.push_back(str[i]); space = true;
+        }
+    } if(!res.empty() && res.back() == ' ') res.pop_back();
+    cout << res;
+}
 using namespace std;
 http://codeforces.com/problemset/problem/200/B
 // B. Drinks
