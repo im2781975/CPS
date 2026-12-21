@@ -42,9 +42,7 @@ int main() {
     for(size_t i = 0; i < str.size(); ++i) {
         if(i + 2 < str.size() && str[i] == 'W' && str[i + 1] == 'U' && str[i + 2] == 'B') {
             if(space) { res.push_back(' '); space = false; } i += 2;
-        } else {
-            res.push_back(str[i]); space = true;
-        }
+        } else { res.push_back(str[i]); space = true; }
     } if(!res.empty() && res.back() == ' ') res.pop_back();
     cout << res;
 }
@@ -57,6 +55,23 @@ int main() {
         int b = n - a * a;
         if(b >= 0 && a + b * b == m) ++cnt;
     } cout << cnt;
+}
+https://codeforces.com/problemset/problem/215/B
+// 215B. Olympic Medal
+using namespace std;
+int main() {
+    int n; cin >> n; double r1 = 0;
+    for(int i = 0; i < n; ++i) {
+        double x; cin >> x; r1 = max(r1, x);
+    }
+    int m; cin >> m; vector <double> p1(m);
+    for(int i = 0; i < m; ++i) cin >> p1[i];
+    int k; cin >> k; vector <double> p2(k);
+    for(int i = 0; i < k; ++i) cin >> p2[i];
+    double A, B, best = 0.0; cin >> A >> B;
+    for(double y : p1) {
+        for(double z : p2) best = max(best, (B * y) / (A * z + B * y));
+    } cout << fixed << setprecision(12) << r1 * sqrt(best) << endl;
 }
 using namespace std;
 http://codeforces.com/problemset/problem/200/B
