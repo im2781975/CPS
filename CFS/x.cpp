@@ -1583,87 +1583,176 @@ int main() {
     int toasts = min({total_drink, total_slices, total_salt});
     cout << toasts / n << endl;
 }
-
-// 155A
+https://codeforces.com/problemset/problem/155/A
+// 155A. I_love_%username%
 using namespace std;
-void loveUsername(){
-    int n, cnt = 0;
-    cin >> n;
-    int arr[n];
-    for(int i = 0; i < n; i++)
-        cin >> arr[i];
-    for(int i = 0; i < n - 1; i++){
-        int tmp = abs(arr[i + 1] - arr[i]);
-        if(tmp > 1)
-            cnt++;
-    }
-    cout << cnt;
-}
-158/B
-#include <bits/stdc++.h>
-using namespace std;
-
 int main() {
-    int n;
-    cin >> n;
-    vector<int> odds, nonMultiplesOf4;
-    int multiplesOf4 = 0;
-    
-    // Read and categorize numbers
-    for (int i = 0; i < n; i++) {
-        int x;
-        cin >> x;
-        if (x % 2 == 1) {
-            odds.push_back(x);
-        } else if (x % 4 == 0) {
-            multiplesOf4++;
-        } else {
-            nonMultiplesOf4.push_back(x);
-        }
-    }
-    
-    // Special case: all odds are 3
-    bool allThrees = true;
-    for (int odd : odds) {
-        if (odd != 3) {
-            allThrees = false;
-            break;
-        }
-    }
-    if (allThrees) {
-        cout << odds.size() << endl;
-        return 0;
-    }
-    
-    // Count taxis needed
-    int taxis = multiplesOf4;
-    taxis += odds.size() / 4;
-    taxis += nonMultiplesOf4.size() / 4;
-    
-    int remainingOdds = odds.size() % 4;
-    int remainingOthers = nonMultiplesOf4.size() % 4;
-    int totalRemaining = remainingOdds + remainingOthers;
-    
-    if (totalRemaining > 0) {
-        taxis += (totalRemaining + 3) / 4;  // Ceiling division
-    }
-    
-    cout << taxis << endl;
-    return 0;
+    int n, first; cin >> n >> first;
+    int best = first, worst = first, amazing = 0;
+    for(int i = 1; i < n; ++i) {
+        int score; cin >> score;
+        if(score > best){ best = score; ++amazing; }
+        else if(score < worst){ worst = score; ++amazing; }
+    } cout << amazing;
 }
+https://codeforces.com/problemset/problem/155/B
+// 155B. Combination
 using namespace std;
-void NextRound(){
-    int n, k, cnt = 0; cin >> n >> k;
-    k--;
-    vector <int> vec(n);
-    for(int i = 0; i < n; i++)
-        cin >> vec[i];
-    for(int i = 0; i < n; i++){
-        if(vec[i] && vec[i] >= vec[k])
-            cnt++;
-    }
-    cout << cnt;
+using ll = long long;
+int main() {
+    int n; if(!(cin >> n)) return 0;
+    ll play = 1, score = 0; vector <ll> vec;
+    while(n--) {
+        int a, b; cin >> a >> b;
+        if(b > 0) { score += a; play += b - 1;}
+        else vec.push_back(a);
+    } sort(vec.rbegin(), vec.rend());
+    for(int i = 0; i < vec.size() && i < play; ++i) score += vec[i]; /*
+    vector <pair <int, int>> cards(n);
+    for(int i = 0; i < n; ++i) {
+        int a, b; cin >> a >> b;
+        cards[i] = {b, a};
+    } sort(cards.begin(), cards.end(), greater<pair <int, int>>());
+    for(int i = 0; i < n && play > 0; ++i) {
+        --play; score += cards[i].second;
+        play += cards[i].first;
+    } */ cout << score;
 }
+https://codeforces.com/problemset/problem/158/A
+// 158A. Next Round
+using namespace std;
+int main() {
+    int n, k, cnt = 0; cin >> n >> k;
+    vector <int> arr(n);
+    for(int i = 0; i < n; ++i) cin >> arr[i];
+    for(int i = 0; i < n; i++) {
+        if(arr[i] >= arr[k - 1] && arr[i] > 0) cnt++;
+    } cout << cnt;
+}
+https://codeforces.com/contest/158/problem/B
+// 158B. Taxi
+using namespace std;
+int main() {
+    int n; cin >> n;
+    int c[5] = {0};
+    for(int i = 0; i < n; ++i) { int sd; cin >> sd; c[sd]++; }
+    int taxis = c[4] + c[3] + c[2] / 2;
+    int rem = max(0, c[1] - c[3]);
+    if(c[2] % 2 == 1) { taxis += 1; rem = max(0, rem - 2); }
+    taxis += (rem + 3) / 4; /*
+    int taxis = c[4] + c[3] + (c[2] + 1) / 2;
+    int rem = c[1] - c[3] - 2 * (c[2] % 2);
+    if (rem > 0) taxis += (rem + 3) / 4; */
+    cout << taxis;
+}
+https://codeforces.com/problemset/problem/160/A
+// 160A. Twins
+using namespace std;
+int main() {
+    int n, sum = 0; cin >> n; vector <int> arr(n);
+    for(int i = 0; i < n; ++i) { cin >> arr[i]; sum += arr[i]; }
+    // int sum = accumulate(arr.begin(), arr.end(), 0);
+    sort(arr.begin(), arr.end(), greater <int>());
+    /* sort(arr.rbegin(), arr.rend()); int res = 0;
+    for(int i = 0; i < n; ++i) {
+        res += arr[i];
+        if(2 * res > sum) { cout << i + 1; return 0;}
+    } */ int mine = 0, cnt = 0;
+    for(int val : arr) {
+        mine += val; cnt++;
+        if(mine > sum - mine) break;
+    } cout << cnt;
+}
+https://codeforces.com/problemset/problem/165/B
+// 165B. Burning Midnight Oil
+using namespace std;
+using ll = long long;
+ll fc(ll v, ll k) {
+    ll sum = 0; for(; v > 0; v /= k) sum += v;
+    return sum;
+}
+int main() {
+    ll n, k; cin >> n >> k; ll lo = 1, hi = n;
+    while(lo < hi) {
+        ll mid = (lo + hi) / 2; /*
+        if(fc(mid, k) >= n) hi = mid;
+        else lo = mid + 1; */
+        ll total = 0, cur = mid;
+        while(cur > 0) { total += cur; cur /= k; }
+        if(total >= n) hi = mid;
+        else lo = mid + 1;
+    } cout << lo;
+}
+https://codeforces.com/problemset/problem/166/A
+// 166A. Rank List
+using namespace std;
+int main() {
+    int n, k; cin >> n >> k;
+    vector <pair <int, int>> teams(n);
+    for(int i = 0; i < n; i++) {
+        int p, t; cin >> p >> t; teams[i] = {p, t};
+    } sort(teams.begin(), teams.end(), [](const auto &a, const auto &b){
+        if(a.first != b.first) return a.first > b.first;
+        else return a.second < b.second;
+    }); cout << count(teams.begin(), teams.end(), teams[k - 1]);
+}
+https://codeforces.com/problemset/problem/171/A
+// 171A. Mysterious numbers - 1
+using namespace std;
+int main() {
+    string a, b; cin >> a >> b;
+    reverse(b.begin(), b.end());
+    cout << stoll(a) + stoll(b) << endl;
+}
+https://codeforces.com/problemset/problem/171/B
+// 171B. Star
+using namespace std;
+int main() { int n; cin >> n; cout << 6 * n * (n - 1) + 1;}
+https://codeforces.com/problemset/problem/171/D
+// 171D. Broken checker
+using namespace std;
+int main() { int n; cin >> n; cout << (n % 5) % 3 + 1;}
+https://codeforces.com/problemset/problem/177/A1
+// 177A1. Good Matrix Elements
+using namespace std;
+int main() {
+    int n; cin >> n;
+    int total = 0, mid = n / 2;
+    for(int r = 0; r < n; ++r) {
+        for(int c = 0; c < n; ++c) {
+            int val; cin >> val;
+            if(r == c || r + c == n - 1 || r == mid || c == mid) total += val;
+        }
+    } cout << total;
+}
+https://codeforces.com/problemset/problem/181/A
+// 181A. Series of Crimes
+using namespace std;
+int main() {
+    int n, m, row = 0, col = 0; cin >> n >> m;
+    for(int r = 1; r <= n; ++r) {
+        string str; cin >> str;
+        for(int c = 1; c <= m; ++c) {
+            if(str[c - 1] == '*') { row ^= r; col ^= c; }
+        }
+    } cout << row << " " << col;
+}
+https://codeforces.com/problemset/problem/189/A
+// 189A. Cut Ribbon
+using namespace std;
+int main() {
+    int n, a, b, c; cin >> n >> a >> b >> c;
+    const int neg = -1e9;
+    vector <int> dp(n + 1, neg); dp[0] = 0;
+    int pieces[3] = {a, b, c};
+    for(int i = 1; i <= n; ++i) {
+        for(int x : pieces) {
+            if(i >= x && dp[i - x] != neg)
+                dp[i] = max(dp[i], dp[i - x] + 1);
+        }
+    } cout << dp[n];
+}
+	
 //https://codeforces.com/problemset/problem/195/A
 // #include <bits/stdc++.h>
 // using namespace std;
