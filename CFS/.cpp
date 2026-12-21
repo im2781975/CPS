@@ -88,7 +88,7 @@ https://codeforces.com/contest/218/problem/A
 using namespace std;
 int main() {
     int n, k; cin >> n >> k;
-    int sum = 2 * n + 1, ht[105];
+    int sum = 2 * n + 1, ht[205];
     for(int i = 0; i < sum; ++i) cin >> ht[i];
     for(int i = 1; i < sum - 1 && k > 0; i += 2) {
         if(ht[i] > ht[i - 1] + 1 && ht[i] > ht[i + 1] + 1){ --ht[i]; --k; }
