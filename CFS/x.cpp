@@ -1763,99 +1763,124 @@ int main() {
     for(long long y = 1; y < h; y++) b += min(y, h - y);
     cout << a * b;
 }
-
-//https://codeforces.com/problemset/problem/195/A
-// #include <bits/stdc++.h>
-// using namespace std;
-// int main(int argc, char const *argv[])
-// {
-//     char arr[100];
-//     char app[100];
-//     cin >> arr;
-//     int t = 0, m = 0;
-//     for (int i = 0; arr[i] != '\0'; i++)
-//     {
-//         t++;
-//     }
-
-//     cout << t << endl;
-//     for (int i = 0; i < t; i++)
-//     {
-//         if (arr[i] == arr[t - 1 - i])
-//         {
-//             m++;
-//             continue;
-//         }
-//     }
-
-//     cout << m << endl;
-//     if (t == m)
-//     {
-//         cout << "its a palindrone number ";
-//     }
-//     else
-//     {
-//         cout << "its a not a palindrone number";
-//     }
-
-//     return 0;
-// }
-//https://codeforces.com/contest/200/problem/B
-#include<bits/stdc++.h>
+https://codeforces.com/problemset/problem/200/B
+// 200B. Drinks
 using namespace std;
-int main()
-{
-    int n;
-    double avg,sum=0;
-    cin>>n;
-    int arr[n];
-    for(int i=0; i<n; i++)
-    {
-        cin>>arr[i];
+int main() {
+    int n; cin >> n; double sum = 0.0;
+    for(int i = 0; i < n; ++i) {
+        double p; cin >> p; sum += p;
+    } cout << fixed << setprecision(12) << (sum / n);
+}
+https://codeforces.com/problemset/problem/202/A
+// 202A. LLPS
+using namespace std;
+int main() {
+    int cnt = 0; string str; cin >> str;
+    char mx = *max_element(str.begin(), str.end());
+    for(char ch : str) { if(ch == mx) ++cnt;}
+    cout << string(cnt, mx); /* 
+    int sz = str.size(); string res = "";
+    for(int mask = 1; mask < (1 << sz); ++mask) {
+        string subseq;
+        for(int i = 0; i < sz; ++i) {
+            if(mask & (i < 1)) subseq += str[i];
+        } string rev = subseq;
+        reverse(rev.begin(), rev.end());
+        if(subseq == rev) res = max(res, subseq);
+    } cout << res; */
+}
+https://codeforces.com/problemset/problem/208/A
+// 208A. Dubstep
+using namespace std;
+int main() {
+    string str, res = ""; cin >> str; 
+    bool space = false; /* size_t pos = 0;
+    while(pos < str.length()) {
+        if(str.substr(pos, 3) == "WUB") {
+            pos += 3;
+            if (!res.empty() && res.back() != ' ')    res += ' ';
+        } else { res += str[pos]; pos++;}
     }
-    for(int i=0; i<n; i++)
-    {
-        sum+=arr[i];
-    }
-    avg=(double)sum/(double)n;
-    cout<<avg;
+    if (!res.empty() && res.front() == ' ')    res.erase(0, 1);
+    if (!res.empty() && res.back() == ' ')    res.pop_back(); */
+    for(size_t i = 0; i < str.size(); ++i) {
+        if(i + 2 < str.size() && str[i] == 'W' && str[i + 1] == 'U' && str[i + 2] == 'B') {
+            if(space) { res.push_back(' '); space = false; } i += 2;
+        } else { res.push_back(str[i]); space = true; }
+    } if(!res.empty() && res.back() == ' ') res.pop_back();
+    cout << res;
 }
+https://codeforces.com/problemset/problem/214/A
+// 214A. System of Equations
 using namespace std;
-void Drinks(){
-    int n; cin >> n;
-    float sum = 0;
-    int arr[n];
-    for(int i = 0; i < n; i++)
-        cin >> arr[i];
-    for(int i = 0; i < n; i++)
-        sum += arr[i];
-    cout << sum / n;
-}
-// 202A
-using namespace std;
-void LLPS(){
-    string str; cin >> str;
-    int freq[26] = {0};
-    for(int i = 0; i < str.size(); i++)
-        freq[str[i] - 'a']++;
-    while(freq[str[str.size() - 1] - 'a']--)
-        cout << str[str.size() - 1];
-}
-// 214A
-using namespace std;
-void SystemEquation(){
+int main() {
     int n, m, cnt = 0; cin >> n >> m;
-    for(int i = 0; i <= mac(m, n); i++){
-        for(int j = 0; j <= max(m, n); j++){
-            if((i * i + j == n) && (j * j + i == m))
-                cnt++;
-        }
-    }
-    cout << cnt;
+    for(int a = 0; a * a <= n; ++a) {
+        int b = n - a * a;
+        if(b >= 0 && a + b * b == m) ++cnt;
+    } cout << cnt;
 }
-// 228A
+https://codeforces.com/problemset/problem/215/B
+// 215B. Olympic Medal
 using namespace std;
-void HorseShoweOnHoof(){
+int main() {
+    int n; cin >> n; double r1 = 0;
+    for(int i = 0; i < n; ++i) {
+        double x; cin >> x; r1 = max(r1, x);
+    }
+    int m; cin >> m; vector <double> p1(m);
+    for(int i = 0; i < m; ++i) cin >> p1[i];
+    int k; cin >> k; vector <double> p2(k);
+    for(int i = 0; i < k; ++i) cin >> p2[i];
+    double A, B, best = 0.0; cin >> A >> B;
+    for(double y : p1) {
+        for(double z : p2) best = max(best, (B * y) / (A * z + B * y));
+    } cout << fixed << setprecision(12) << r1 * sqrt(best) << endl; /*
+    int n, m, k; cin >> n;
+    double v, R1 = 0, P1 = 0, P2 = 1e9;
+    while (n--){ cin >> v; R1 = max(R1, v); }
+    cin >> m;
+    while (m--){ cin >> v; P1 = max(P1, v); }
+    cin >> k;
+    while (k--){ cin >> v; P2 = min(P2, v); }
+    double A, B; cin >> A >> B;
+    cout << fixed << setprecision(12)
+         << R1 / sqrt(1 + A * P2 / (B * P1)) << "\n"; */
+}
+https://codeforces.com/contest/218/problem/A
+// 218A. Mountain Scenery
+using namespace std;
+int main() {
+    int n, k; cin >> n >> k;
+    int sum = 2 * n + 1, ht[205];
+    for(int i = 0; i < sum; ++i) cin >> ht[i];
+    for(int i = 1; i < sum - 1 && k > 0; i += 2) {
+        if(ht[i] > ht[i - 1] + 1 && ht[i] > ht[i + 1] + 1){ --ht[i]; --k; }
+    } for(int i = 0; i < sum; i++) cout << ht[i] << " ";
+}
+https://codeforces.com/problemset/problem/222/B
+// 222B. Cosmic Tables
+using namespace std;
+int main() {
+    int n, m, k; cin >> n >> m >> k;
+    vector <int> rp(n + 1), cp(m + 1);
+    for(int i = 1; i <= n; ++i) rp[i] = i;
+    for(int j = 1; j <= m; ++j) cp[j] = j;
+    vector <int> gp((n + 1) * (m + 1));
+    int w = m + 1;
+    for(int i = 1; i <= n; ++i) {
+        for(int j = 1; j <= m; ++j) cin >> gp[i * w + j];
+    } string res = "";
+    while(k--) {
+        char op; int x, y; cin >> op >> x >> y;
+        if(op == 'r') swap(rp[x], rp[y]);
+        else if(op == 'c') swap(cp[x], cp[y]);
+        else { res += to_string(gp[rp[x] * w + cp[y]]); res += '\n';}
+    } cout << res;
+}
+
+voidoid HorseShoweOnHoof(){
     int arr[4], cnt = 0;
     for(int i = 0; i < 4; i++)
         cin >> arr[i];
