@@ -1,3 +1,13 @@
+https://codeforces.com/problemset/problem/200/B
+// 200B. Drinks
+using namespace std;
+int main() {
+    int n; cin >> n; double sum = 0.0;
+    for(int i = 0; i < n; ++i) {
+        double p; cin >> p; sum += p;
+    } cout << fixed << setprecision(12) << (sum / n);
+}
+
 using namespace std;
 http://codeforces.com/problemset/problem/200/B
 // B. Drinks
