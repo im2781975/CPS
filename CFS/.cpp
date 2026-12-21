@@ -48,6 +48,16 @@ int main() {
     } if(!res.empty() && res.back() == ' ') res.pop_back();
     cout << res;
 }
+https://codeforces.com/problemset/problem/214/A
+// 214A. System of Equations
+using namespace std;
+int main() {
+    int n, m, cnt = 0; cin >> n >> m;
+    for(int a = 0; a * a <= n; ++a) {
+        int b = n - a * a;
+        if(b >= 0 && a + b * b == m) ++cnt;
+    } cout << cnt;
+}
 using namespace std;
 http://codeforces.com/problemset/problem/200/B
 // B. Drinks
