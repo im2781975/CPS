@@ -71,7 +71,17 @@ int main() {
     double A, B, best = 0.0; cin >> A >> B;
     for(double y : p1) {
         for(double z : p2) best = max(best, (B * y) / (A * z + B * y));
-    } cout << fixed << setprecision(12) << r1 * sqrt(best) << endl;
+    } cout << fixed << setprecision(12) << r1 * sqrt(best) << endl; /*
+    int n, m, k; cin >> n;
+    double v, R1 = 0, P1 = 0, P2 = 1e9;
+    while (n--){ cin >> v; R1 = max(R1, v); }
+    cin >> m;
+    while (m--){ cin >> v; P1 = max(P1, v); }
+    cin >> k;
+    while (k--){ cin >> v; P2 = min(P2, v); }
+    double A, B; cin >> A >> B;
+    cout << fixed << setprecision(12)
+         << R1 / sqrt(1 + A * P2 / (B * P1)) << "\n"; */
 }
 using namespace std;
 http://codeforces.com/problemset/problem/200/B
