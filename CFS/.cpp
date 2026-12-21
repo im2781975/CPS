@@ -7,6 +7,24 @@ int main() {
         double p; cin >> p; sum += p;
     } cout << fixed << setprecision(12) << (sum / n);
 }
+https://codeforces.com/problemset/problem/202/A
+// 202A. LLPS
+using namespace std;
+int main() {
+    int cnt = 0; string str; cin >> str;
+    char mx = *max_element(str.begin(), str.end());
+    for(char ch : str) { if(ch == mx) ++cnt;}
+    cout << string(cnt, mx); /* 
+    int sz = str.size(); string res = "";
+    for(int mask = 1; mask < (1 << sz); ++mask) {
+        string subseq;
+        for(int i = 0; i < sz; ++i) {
+            if(mask & (i < 1)) subseq += str[i];
+        } string rev = subseq;
+        reverse(rev.begin(), rev.end());
+        if(subseq == rev) res = max(res, subseq);
+    } cout << res; */
+}
 
 using namespace std;
 http://codeforces.com/problemset/problem/200/B
