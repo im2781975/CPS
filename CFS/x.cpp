@@ -1752,7 +1752,18 @@ int main() {
         }
     } cout << dp[n];
 }
-	
+https://codeforces.com/problemset/problem/189/B
+// 189B. Counting Rhombi
+using namespace std;
+int main() {
+    long long w, h; cin >> w >> h;
+    // cout << (w * w / 4) * (h * h / 4) << endl;
+    long long a = 0, b = 0;
+    for(long long x = 1; x < w; x++) a += min(x, w - x);
+    for(long long y = 1; y < h; y++) b += min(y, h - y);
+    cout << a * b;
+}
+
 //https://codeforces.com/problemset/problem/195/A
 // #include <bits/stdc++.h>
 // using namespace std;
