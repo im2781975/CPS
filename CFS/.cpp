@@ -1,3 +1,19 @@
+https://codeforces.com/problemset/problem/227/B
+// 227B. Effective Approach
+using namespace std;
+int main() {
+    int n; cin >> n;
+    vector <int> pos(n + 1);
+    for(int i = 1; i <= n; ++i) {
+        int x; cin >> x; pos[x] = i;
+    } int m; cin >> m;
+    long long v = 0, p = 0;
+    for(int i = 0; i < m; ++i) {
+        int b; cin >> b; 
+        v += pos[b]; p += n - pos[b] + 1;
+    } cout << v << " " << p;
+}
+
 using namespace std;
 //B.Effective Approach
 http://codeforces.com/problemset/problem/227/B
