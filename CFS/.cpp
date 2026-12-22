@@ -28,6 +28,23 @@ int main() {
         if(colors[i] == colors[i + 1]) ++dup;
     } cout << dup; */
 }
+https://codeforces.com/contest/230/problem/A
+// 230A. Dragons
+using namespace std;
+using ll = long long;
+int main() {
+    ll s, n; cin >> s >> n;
+    vector <pair <ll, ll>> dragon(n);
+    for(ll i = 0; i < n; i++) cin >> dragon[i].first >> dragon[i].second;
+    sort(dragon.begin(), dragon.end()); /*
+    for(auto &p : dragon) {
+        if(s <= p.first){ cout << "NO"; return 0; }
+        else s += p.second;
+    } */ for(const auto &[x, y] : dragon) {
+        if(s > x) s += y;
+        else { cout << "NO"; return 0; }
+    } cout << "YES";
+}
 
 using namespace std;
 //B.Effective Approach
