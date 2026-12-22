@@ -13,6 +13,21 @@ int main() {
         v += pos[b]; p += n - pos[b] + 1;
     } cout << v << " " << p;
 }
+https://codeforces.com/contest/228/problem/A
+// 228A. Is your horseshoe on the other hoof?
+using namespace std;
+int main() {
+    set <int> colors;
+    for(int i = 0; i < 4; ++i) {
+        int x; cin >> x; colors.insert(x);
+    } cout << 4 - colors.size(); /*
+    vector <int> colors(4); int dup = 0;
+    for(int x : &colors) cin >> x;
+    sort(colors.begin(), colors.end());
+    for(int i = 0; i < 3; ++i) {
+        if(colors[i] == colors[i + 1]) ++dup;
+    } cout << dup; */
+}
 
 using namespace std;
 //B.Effective Approach
