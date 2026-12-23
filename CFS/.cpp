@@ -63,6 +63,17 @@ int main() {
         cout << ((r * r == x && prime[r]) ? "YES" : "NO") << endl;
     }
 }
+https://codeforces.com/problemset/problem/231/A
+// 231A. Team
+using namespace std;
+int main() {
+    int n, res = 0; cin >> n;
+    while(n--) {
+        int a, b, c; cin >> a >> b >> c;
+        if(a + b + c >= 2) res++;
+    } cout << res;
+}
+
 using namespace std;
 //B.Effective Approach
 http://codeforces.com/problemset/problem/227/B
