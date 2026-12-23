@@ -45,7 +45,24 @@ int main() {
         else { cout << "NO"; return 0; }
     } cout << "YES";
 }
-
+https://codeforces.com/problemset/problem/230/B
+// 230B. T-primes
+using namespace std;
+using ll = long long;
+int main() {
+    const int x = 1000001;
+    vector <bool> prime(x + 1, true);
+    prime[0] = prime[1] = false;
+    for(ll i = 2; i * i <= x; i++) {
+        if(prime[i]) { for(ll j = i * i; j <= x; j += i) prime[j] = false; }
+    } int t; cin >> t;
+    while(t--) {
+        ll x; cin >> x; ll r = sqrtl(x);
+        while(r * r > x) r--;
+        while((r + 1) * (r + 1) <= x) r++;
+        cout << ((r * r == x && prime[r]) ? "YES" : "NO") << endl;
+    }
+}
 using namespace std;
 //B.Effective Approach
 http://codeforces.com/problemset/problem/227/B
