@@ -73,6 +73,17 @@ int main() {
         if(a + b + c >= 2) res++;
     } cout << res;
 }
+https://codeforces.com/contest/233/problem/A
+// 233A. Perfect Permutation
+using namespace std;
+int main() {
+    int n; cin >> n;
+    if(n % 2 == 1) { cout << -1; return 0; }
+    for(int i = 1; i <= n; i += 2) {
+        if(i > 1) cout << ' ';
+        cout << i + 1 << " " << i;
+    }
+}
 
 using namespace std;
 //B.Effective Approach
