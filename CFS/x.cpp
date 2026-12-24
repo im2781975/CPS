@@ -1879,6 +1879,92 @@ int main() {
         else { res += to_string(gp[rp[x] * w + cp[y]]); res += '\n';}
     } cout << res;
 }
+https://codeforces.com/problemset/problem/227/B
+// 227B. Effective Approach
+using namespace std;
+int main() {
+    int n; cin >> n;
+    vector <int> pos(n + 1);
+    for(int i = 1; i <= n; ++i) {
+        int x; cin >> x; pos[x] = i;
+    } int m; cin >> m;
+    long long v = 0, p = 0;
+    for(int i = 0; i < m; ++i) {
+        int b; cin >> b; 
+        v += pos[b]; p += n - pos[b] + 1;
+    } cout << v << " " << p;
+}
+https://codeforces.com/contest/228/problem/A
+// 228A. Is your horseshoe on the other hoof?
+using namespace std;
+int main() {
+    set <int> colors;
+    for(int i = 0; i < 4; ++i) {
+        int x; cin >> x; colors.insert(x);
+    } cout << 4 - colors.size(); /*
+    vector <int> colors(4); int dup = 0;
+    for(int x : &colors) cin >> x;
+    sort(colors.begin(), colors.end());
+    for(int i = 0; i < 3; ++i) {
+        if(colors[i] == colors[i + 1]) ++dup;
+    } cout << dup; */
+}
+https://codeforces.com/contest/230/problem/A
+// 230A. Dragons
+using namespace std;
+using ll = long long;
+int main() {
+    ll s, n; cin >> s >> n;
+    vector <pair <ll, ll>> dragon(n);
+    for(ll i = 0; i < n; i++) cin >> dragon[i].first >> dragon[i].second;
+    sort(dragon.begin(), dragon.end()); /*
+    for(auto &p : dragon) {
+        if(s <= p.first){ cout << "NO"; return 0; }
+        else s += p.second;
+    } */ for(const auto &[x, y] : dragon) {
+        if(s > x) s += y;
+        else { cout << "NO"; return 0; }
+    } cout << "YES";
+}
+https://codeforces.com/problemset/problem/230/B
+// 230B. T-primes
+using namespace std;
+using ll = long long;
+int main() {
+    const int x = 1000001;
+    vector <bool> prime(x + 1, true);
+    prime[0] = prime[1] = false;
+    for(ll i = 2; i * i <= x; i++) {
+        if(prime[i]) { for(ll j = i * i; j <= x; j += i) prime[j] = false; }
+    } int t; cin >> t;
+    while(t--) {
+        ll x; cin >> x; ll r = sqrtl(x);
+        while(r * r > x) r--;
+        while((r + 1) * (r + 1) <= x) r++;
+        cout << ((r * r == x && prime[r]) ? "YES" : "NO") << endl;
+    }
+}
+https://codeforces.com/problemset/problem/231/A
+// 231A. Team
+using namespace std;
+int main() {
+    int n, res = 0; cin >> n;
+    while(n--) {
+        int a, b, c; cin >> a >> b >> c;
+        if(a + b + c >= 2) res++;
+    } cout << res;
+}
+https://codeforces.com/contest/233/problem/A
+// 233A. Perfect Permutation
+using namespace std;
+int main() {
+    int n; cin >> n;
+    if(n % 2 == 1) { cout << -1; return 0; }
+    for(int i = 1; i <= n; i += 2) {
+        if(i > 1) cout << ' ';
+        cout << i + 1 << " " << i;
+    }
+}
 
 voidoid HorseShoweOnHoof(){
     int arr[4], cnt = 0;
