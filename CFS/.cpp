@@ -12,6 +12,22 @@ int main() {
     cout << (st.size() % 2 == 0 ? "CHAT WITH HER!" : "IGNORE HIM!") << endl;
     return 0;
 }
+https://codeforces.com/problemset/problem/236/B
+// 236B. Easy Number Challenge
+using namespace std;
+int main() {
+    int a, b, c; if(!(cin >> a >> b >> c)) return 0;
+    const int x = 1 << 30; int M = a * b * c;
+    vector <int> d(M + 1, 1);
+    for(int i = 2; i <= M; ++i) {
+        for(int j = i; j <= M; j += i) ++d[j];
+    } long long res = 0;
+    for(int i = 1; i <= a; ++i) {
+        for(int j = 1; j <= b; ++j) {
+            for(int k = 1; k <= c; ++k) res += d[i * j * k];
+        }
+    } cout << (res % x);
+}
 
 using namespace std;
 http://codeforces.com/contest/236/problem/A
