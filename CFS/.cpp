@@ -1,5 +1,3 @@
-htt
-
 using namespace std;
 http://codeforces.com/contest/236/problem/A
 // Boy_or_Girl
