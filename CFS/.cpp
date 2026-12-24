@@ -1,3 +1,18 @@
+https://codeforces.com/contest/236/problem/A
+// 236A. Boy or Girl
+using namespace std;
+int main() {
+    string str, unq = ""; cin >> str; /*
+    for(char ch : str) {
+        if(unq.find(ch) == string::npos) unq += ch;
+    } cout << (unq.length() & 1) ? "IGNORE HIM" : "CHAR WITH HER"; */
+    /* set <char> st;
+    for(int i = 0; str[i]; i++) st.insert(str[i]); */
+    unordered_set <char> st(str.begin(), str.end());
+    cout << (st.size() % 2 == 0 ? "CHAT WITH HER!" : "IGNORE HIM!") << endl;
+    return 0;
+}
+
 using namespace std;
 http://codeforces.com/contest/236/problem/A
 // Boy_or_Girl
