@@ -28,6 +28,25 @@ int main() {
         }
     } cout << (res % x);
 }
+https://codeforces.com/problemset/problem/242/A
+// 242A. Heads or Tails
+using namespace std;
+int main() {
+    int x, y, a, b, cnt = 0; cin >> x >> y >> a >> b;
+    /* for(int i = a; i <= x; i++) {
+        for(int j = b; j <= y && j < i; j++) cnt++;
+    } cout << cnt << endl;
+    for(int i = a; i <= x; i++) {
+        for(int j = b; j <= y && j < i; j++) cout << i << " " << j << endl;
+    } */ vector <pair <int, int>> res;
+    for(int i = a; i <= x; ++i) {
+        for(int j = b; j <= y && j < i; ++j) res.push_back({i, j});
+    } /* for(int c = a; c <= x; ++c) {
+        int max_d = min(y, c - 1);
+        for(int d = b; d <= max_d; ++d) res.emplace_back(c, d);
+    } */ cout << res.size() << endl;
+    for (const auto& [c, d] : res) cout << c << ' ' << d << endl;
+}
 
 using namespace std;
 http://codeforces.com/contest/236/problem/A
