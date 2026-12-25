@@ -1309,7 +1309,21 @@ int main() {
     cout << s << '\n';
     return 0;
 }
-
+// 282A
+using namespace std;
+void BitsPlus(){
+    int n, cnt = 0;
+    cin >> n;
+    string a = "++X", b = "X++", c = "--X", d = "X--";
+    while(n--){
+        string str; cin >> str;
+        if(str == a || str == b)
+            cnt++;
+        else if(str == c || str == d)
+            cnt--;
+    }
+    cout << cnt;
+}
 using namespace std;
 // A. Bit++
 // contest/282/problem/A _have a programming language called Bit++ with one variable x, which starts at 0. consists of statements that either:
