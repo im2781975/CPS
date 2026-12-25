@@ -1,45 +1,4 @@
-https://codeforc
-https://codeforces.com/problemset/problem/245/H
-using namespace std;
-using ll = long long;
-auto sz = [](const auto &container) -> int { return (int)container.size(); };
-int main() {
-    string s;
-    cin >> s;
-    int n = sz(s);
 
-    // Step 1: DP to check palindromes
-    vector<vector<int>> dp(n, vector<int>(n, 0));
-    for (int j = 0; j < n; ++j) {
-        for (int i = j; i >= 0; --i) {
-            if (i == j)
-                dp[i][j] = 1;
-            else if (j - i == 1)
-                dp[i][j] = (s[i] == s[j]);
-            else if (s[i] == s[j])
-                dp[i][j] = dp[i + 1][j - 1];
-        }
-    }
-
-    // Step 2: Build 2D prefix sum (1-based indexing for convenience)
-    vector<vector<int>> pref(n + 1, vector<int>(n + 1, 0));
-    for (int i = 0; i < n; ++i) {
-        for (int j = 0; j < n; ++j) {
-            pref[i + 1][j + 1] =
-                pref[i + 1][j] + pref[i][j + 1] - pref[i][j] + dp[i][j];
-        }
-    }
-    auto get = [&](int l, int r) {
-        return pref[r][r] - pref[l - 1][r] - pref[r][l - 1] + pref[l - 1][l - 1];
-    };
-    int q;
-    cin >> q;
-    while (q--) {
-        int l, r;
-        cin >> l >> r;  // assuming 1-based input
-        cout << get(l, r) << '\n';
-    }
-}
 using namespace std;
 // A. Cupboards
 // http://codeforces.com/contest/248/problem/A
