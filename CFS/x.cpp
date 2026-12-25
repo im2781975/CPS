@@ -1965,42 +1965,65 @@ int main() {
         cout << i + 1 << " " << i;
     }
 }
-
-voidoid HorseShoweOnHoof(){
-    int arr[4], cnt = 0;
-    for(int i = 0; i < 4; i++)
-        cin >> arr[i];
-    sort(arr, arr + 4);
-    for(int i = 0; i < 3; i++){
-        if(arr[i] == arr[i + 1])
-            cnt++;
-    }
-    cout << cnt;
-}
-// 231A
+https://codeforces.com/contest/236/problem/A
+// 236A. Boy or Girl
 using namespace std;
-void Team(){
-    int n, cnt = 0; cin >> n;
-    while(n--){
-        int x, y, z; cin >> x >> y >> z;
-        if(x + y + z > 1)
-            cnt++;
-    }
-    cout << cnt;
+int main() {
+    string str, unq = ""; cin >> str; /*
+    for(char ch : str) {
+        if(unq.find(ch) == string::npos) unq += ch;
+    } cout << (unq.length() & 1) ? "IGNORE HIM" : "CHAR WITH HER"; */
+    /* set <char> st;
+    for(int i = 0; str[i]; i++) st.insert(str[i]); */
+    unordered_set <char> st(str.begin(), str.end());
+    cout << (st.size() % 2 == 0 ? "CHAT WITH HER!" : "IGNORE HIM!") << endl;
+    return 0;
 }
-// 236A
+https://codeforces.com/problemset/problem/236/B
+// 236B. Easy Number Challenge
 using namespace std;
-void BoyOrGirl(){
+int main() {
+    int a, b, c; if(!(cin >> a >> b >> c)) return 0;
+    const int x = 1 << 30; int M = a * b * c;
+    vector <int> d(M + 1, 1);
+    for(int i = 2; i <= M; ++i) {
+        for(int j = i; j <= M; j += i) ++d[j];
+    } long long res = 0;
+    for(int i = 1; i <= a; ++i) {
+        for(int j = 1; j <= b; ++j) {
+            for(int k = 1; k <= c; ++k) res += d[i * j * k];
+        }
+    } cout << (res % x);
+}
+https://codeforces.com/problemset/problem/242/A
+// 242A. Heads or Tails
+using namespace std;
+int main() {
+    int x, y, a, b, cnt = 0; cin >> x >> y >> a >> b;
+    /* for(int i = a; i <= x; i++) {
+        for(int j = b; j <= y && j < i; j++) cnt++;
+    } cout << cnt << endl;
+    for(int i = a; i <= x; i++) {
+        for(int j = b; j <= y && j < i; j++) cout << i << " " << j << endl;
+    } */ vector <pair <int, int>> res;
+    for(int i = a; i <= x; ++i) {
+        for(int j = b; j <= y && j < i; ++j) res.push_back({i, j});
+    } /* for(int c = a; c <= x; ++c) {
+        int max_d = min(y, c - 1);
+        for(int d = b; d <= max_d; ++d) res.emplace_back(c, d);
+    } */ cout << res.size() << endl;
+    for (const auto& [c, d] : res) cout << c << ' ' << d << endl;
+}
+https://codeforces.com/contest/245/problem/E
+// 245E. Mishap in Club
+using namespace std;
+int main() {
     string str; cin >> str;
-    vector <int> freq(26);
-    int cnt = 0;
-    for(int i = 0; i < str.size(); i++)
-        freq[str[i] - 'a']++;
-    for(int i = 0; i < 26; i++){
-        if(freq[i])
-            cnt++;
-    }
-    (cnt % 2 == 0)? cout << "chat with her" : cout << "Ignore him";
+    int res = 0, mn = 0, mx = 0;
+    for(char ch : str) {
+        res += (ch == '+') ? 1 : -1;
+        mn = min(mn, res); mx = max(mx, res);
+    } cout << max(mx, mx - mn) << endl;
 }
 // 255A
 Greg's Workout
