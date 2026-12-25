@@ -1,4 +1,96 @@
 
+
+
+// 266A
+using namespace std;
+void StoneOnTable(){
+    int n, cnt = 0; cin >> n;
+    char arr[n];
+    for(int i = 0; i < n; i++)
+        cin >> arr[i];
+    for(int i = 0; i < n - 1; i++){
+        if(arr[i] == arr[i + 1])
+            cnt++;
+    }
+    cout << cnt;
+}
+// 268A
+using namespace std;
+void Games(){
+    int n, cnt = 0;
+    cin >> n;
+    int arr[n], tmp[n];
+    for(int i = 0; i < n; i++){
+        int x, int y; cin >> x >> y;
+        arr[i] = x; 
+        tmp[i] = y;
+    }
+    for(int i = 0; i < n; i++){
+        for(int j = 0; j < n; j++){
+            if(arr[i] == tmp[j] && i != j)
+                cnt++;
+        }
+    }
+    cout << cnt;
+}
+using namespace std;
+void Game(){
+    int n, cnt = 0; cin >> n;
+    vector <int> vec(n), tmp(n);
+    for(int i = 0; i < n; i++)
+        cin >> vec[i] >> tmp[i];
+    sort(vec.begin(), vec.end());
+    sort(tmp.begin(), tmp.end());
+    for(int i = 0; i < n; i++){
+        for(int j = 0; j < n; j++){
+            if(vec[i] == tmp[j])
+                cnt++;
+        }
+    }
+    cout << cnt;
+}
+// 276A
+using namespace std;
+void LunchRush(){
+    int n, k, mx = INT_MIN;
+    cin >> n >> k;
+    while(n--){
+        int x, y; cin >> x >> y;
+        if(y > k) 
+            mx = max(mx, x - (y - k));
+        else
+            mx = max(mx, x);
+    }
+    cout << mx;
+}
+// 282A
+using namespace std;
+void BitsPlus(){
+    int n, cnt = 0;
+    cin >> n;
+    string a = "++X", b = "X++", c = "--X", d = "X--";
+    while(n--){
+        string str; cin >> str;
+        if(str == a || str == b)
+            cnt++;
+        else if(str == c || str == d)
+            cnt--;
+    }
+    cout << cnt;
+}
+// 289A
+using namespace std;
+void PenguinAndSegments(){
+    int n, k, sum = 0; cin >> n >> k;
+    while(n--){
+        int l, r; cin >> l >> r;
+        sum += r - l + 1;
+    }
+    if(sum % k == 0)
+        cout << "0";
+    else
+        cout << k - (sum % k);
+}
 using namespace std;
 // A. Cupboards
 // http://codeforces.com/contest/248/problem/A
@@ -191,7 +283,29 @@ int main() {
     cout << ans << '\n';
     return 0;
 }
-
+// 255A
+Greg's Workout
+using namespace std;
+void GresWorkout(){
+    int n; cin >> n;
+    vector <int> vec(n);
+    int chest = 0, biceps = 0, back = 0;
+    for(int i = 0; i < n; i++){
+        cin >> vec[i];
+        if(i % 3 == 0)
+            chest += vec[i];
+        else if(i % 3 == 1)
+            biceps += vec[i];
+        else
+            back += vec[i];
+    }
+    if(chest >= biceps && chest >= back)
+        cout << "chest";
+    else if(biceps >= chest && biceps >= back)
+        cout << "biceps";
+    else
+        cout << "back";
+}
 https://codeforces.com/problemset/problem/255/A
 A. Greg's Workout
 using namespace std;
@@ -328,6 +442,23 @@ int main() {
     }
     cout << ans << '\n';
 }
+// 263A
+using namespace std;
+void BeautifulMatrix(){
+    int x, y;
+    int arr[5][5];
+    for(int i = 0; i < 5; i++){
+        for(int j = 0; j < 5; j++)
+            cin >> arr[i][j];
+    }
+    for(int i = 0; i < 5; i++){
+        for(int j = 0; j < 5; j++){
+            if(arr[i][j] == 1){
+                x = i; y = j;
+        }
+    }
+    cout >> abs(x - 2) + abs(y - 2);
+}
 http://codeforces.com/problemset/problem/263/A
 // A. Beautiful Matrix
 using namespace std;
@@ -441,7 +572,17 @@ int main() {
 
     return 0;
 }
-
+// 265A
+using namespace std;
+void colorfulStone(){
+    string str, tmp; cin >> str >> tmp;
+    int pos = 0;
+    for(int i = 0; i < tmp.size(); i++){
+        if(str[pos] == tmp[i])
+            pos++;
+    }
+    cout << pos + 1;
+}
 http://codeforces.com/contest/265/problem/A
 // A. Colorful Stones (Simplified Edition)
 using namespace std;
