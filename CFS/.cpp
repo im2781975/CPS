@@ -1473,6 +1473,19 @@ int main() {
     cout << "NO\n";
     return 0;
 }
+	// 289A
+using namespace std;
+void PenguinAndSegments(){
+    int n, k, sum = 0; cin >> n >> k;
+    while(n--){
+        int l, r; cin >> l >> r;
+        sum += r - l + 1;
+    }
+    if(sum % k == 0)
+        cout << "0";
+    else
+        cout << k - (sum % k);
+}
 using namespace std;
 // http://codeforces.com/contest/289/problem/A
 // A - Polo the Penguin and Segments
