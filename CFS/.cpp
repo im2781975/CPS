@@ -1,68 +1,10 @@
 
 
 
-// 266A
-using namespace std;
-void StoneOnTable(){
-    int n, cnt = 0; cin >> n;
-    char arr[n];
-    for(int i = 0; i < n; i++)
-        cin >> arr[i];
-    for(int i = 0; i < n - 1; i++){
-        if(arr[i] == arr[i + 1])
-            cnt++;
-    }
-    cout << cnt;
-}
-// 268A
-using namespace std;
-void Games(){
-    int n, cnt = 0;
-    cin >> n;
-    int arr[n], tmp[n];
-    for(int i = 0; i < n; i++){
-        int x, int y; cin >> x >> y;
-        arr[i] = x; 
-        tmp[i] = y;
-    }
-    for(int i = 0; i < n; i++){
-        for(int j = 0; j < n; j++){
-            if(arr[i] == tmp[j] && i != j)
-                cnt++;
-        }
-    }
-    cout << cnt;
-}
-using namespace std;
-void Game(){
-    int n, cnt = 0; cin >> n;
-    vector <int> vec(n), tmp(n);
-    for(int i = 0; i < n; i++)
-        cin >> vec[i] >> tmp[i];
-    sort(vec.begin(), vec.end());
-    sort(tmp.begin(), tmp.end());
-    for(int i = 0; i < n; i++){
-        for(int j = 0; j < n; j++){
-            if(vec[i] == tmp[j])
-                cnt++;
-        }
-    }
-    cout << cnt;
-}
-// 276A
-using namespace std;
-void LunchRush(){
-    int n, k, mx = INT_MIN;
-    cin >> n >> k;
-    while(n--){
-        int x, y; cin >> x >> y;
-        if(y > k) 
-            mx = max(mx, x - (y - k));
-        else
-            mx = max(mx, x);
-    }
-    cout << mx;
-}
+
+
+
+
 // 282A
 using namespace std;
 void BitsPlus(){
@@ -665,7 +607,19 @@ int main() {
     reverse(all(l));
     fo(i, sz(l)) cout << l[i] << ln;
 }
-
+// 266A
+using namespace std;
+void StoneOnTable(){
+    int n, cnt = 0; cin >> n;
+    char arr[n];
+    for(int i = 0; i < n; i++)
+        cin >> arr[i];
+    for(int i = 0; i < n - 1; i++){
+        if(arr[i] == arr[i + 1])
+            cnt++;
+    }
+    cout << cnt;
+}
 using namespace std;
 http://codeforces.com/contest/266/problem/A
 // A. Stones on the Table
@@ -876,7 +830,25 @@ int main() {
     cout << s << "\n";
     return 0;
 }
-
+// 268A
+using namespace std;
+void Games(){
+    int n, cnt = 0;
+    cin >> n;
+    int arr[n], tmp[n];
+    for(int i = 0; i < n; i++){
+        int x, int y; cin >> x >> y;
+        arr[i] = x; 
+        tmp[i] = y;
+    }
+    for(int i = 0; i < n; i++){
+        for(int j = 0; j < n; j++){
+            if(arr[i] == tmp[j] && i != j)
+                cnt++;
+        }
+    }
+    cout << cnt;
+}
 http://codeforces.com/contest/268/problem/A
 // Games.cpp
 using namespace std;
@@ -886,6 +858,22 @@ int main() {
 	for(int i = 0; i < n; i++)    cin >> arr1[i] >> arr2[i];
 	for(int i = 0; i < n; i++)    gamescount += count(arr2, arr2 + n, arr1[i]);
 	 cout << gamescount;
+}
+	using namespace std;
+void Game(){
+    int n, cnt = 0; cin >> n;
+    vector <int> vec(n), tmp(n);
+    for(int i = 0; i < n; i++)
+        cin >> vec[i] >> tmp[i];
+    sort(vec.begin(), vec.end());
+    sort(tmp.begin(), tmp.end());
+    for(int i = 0; i < n; i++){
+        for(int j = 0; j < n; j++){
+            if(vec[i] == tmp[j])
+                cnt++;
+        }
+    }
+    cout << cnt;
 }
 using namespace std;
 int main() {
@@ -1130,6 +1118,20 @@ int main() {
 
     cout << ans << "\n";
     return 0;
+}
+	// 276A
+using namespace std;
+void LunchRush(){
+    int n, k, mx = INT_MIN;
+    cin >> n >> k;
+    while(n--){
+        int x, y; cin >> x >> y;
+        if(y > k) 
+            mx = max(mx, x - (y - k));
+        else
+            mx = max(mx, x);
+    }
+    cout << mx;
 }
 https://codeforces.com/problemset/problem/276/C
 using namespace std;
