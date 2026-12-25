@@ -47,7 +47,17 @@ int main() {
     } */ cout << res.size() << endl;
     for (const auto& [c, d] : res) cout << c << ' ' << d << endl;
 }
-
+https://codeforces.com/contest/245/problem/E
+// 245E. Mishap in Club
+using namespace std;
+int main() {
+    string str; cin >> str;
+    int res = 0, mn = 0, mx = 0;
+    for(char ch : str) {
+        res += (ch == '+') ? 1 : -1;
+        mn = min(mn, res); mx = max(mx, res);
+    } cout << max(mx, mx - mn) << endl;
+}
 using namespace std;
 http://codeforces.com/contest/236/problem/A
 // Boy_or_Girl
