@@ -8,7 +8,33 @@ int main() {
         left += l; right += r;
     } cout << min(left, n - left) + min(right, n - right);
 }
-
+https://codeforces.com/problemset/problem/252/C
+// 252C. Points on Line
+using namespace std;
+using ll = long long;
+int main() {
+    ll n, d; cin >> n >> d; vector <ll> x(n);
+    for(int i = 0; i < n; ++i) cin >> x[i];
+    ll res = 0, j = 0, l = 0; /*
+    for(int r = 0; r < n; ++r) {
+        while(l < r && x[r] - x[l] > d) ++l;
+        long long k = r - l; res += k * (k - 1) / 2;
+    } */ for(int i = 0; i < n; ++i) {
+        while(j + 1 < n && x[j + 1] - x[i] <= d) ++j;
+        ll k = j - i; res += k * (k - 1) / 2;
+    } cout << res;
+}
+https://codeforces.com/problemset/problem/253/A
+// 253A. Boys and Girls
+using namespace std;
+int main() {
+    int n, m; cin >> n >> m;
+    char a = 'B', b = 'G';
+    if(m > n) swap(n, m), swap(a, b);
+    string str(n + m, a);
+    for(int i = 1; i < 2 * m; i += 2) str[i] = b;
+    cout << str;
+}
 
 
 
