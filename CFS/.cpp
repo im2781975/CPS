@@ -38,6 +38,32 @@ int main() {
     for(int i = 1; i < 2 * m; i += 2) str[i] = b; */
     cout << str;
 }
+https://codeforces.com/problemset/problem/255/A
+// 255A. Greg's Workout
+using namespace std;
+int main() {
+    int n, biceps = 0, chest = 0, back = 0; cin >> n;
+    vector <int> vec(n);
+    for(int i = 0; i < n; ++i) {
+        cin >> vec[i];
+        if(i % 3 == 0) chest += vec[i];
+        else if(i % 3 == 1) biceps += vec[i];
+        else back += vec[i];
+    } int mx = max({chest, biceps, back});
+    if(mx == chest) cout << "chest";
+    else if(mx == biceps) cout << "biceps";
+    else cout << "back"; /*
+    int arr[3] = {0, 0, 0};
+    for(int i = 0; i < n; ++i) {
+        int x; cin >> x;
+        arr[i % 3] += x;
+    } string str[3] = {"chest", " biceps", "back"};
+    int best = 0;
+    if (arr[1] > arr[best]) best = 1;
+    if (arr[2] > arr[best]) best = 2;
+    cout << str[best]; */
+}
+
 https://codeforces.com/problemset/problem/254/B
 using namespace std;
 using ll = long long;
