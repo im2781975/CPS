@@ -898,6 +898,13 @@ int main() {
     }
     return 0;
 }
+// 334A
+using namespace std;
+void CandyBags(){
+    int n; cin >> n;
+    for(int i = 1, j = n * n; i <= j; i++, j--)
+        cout << i << " " << j << "\n";
+}
 https://codeforces.com/problemset/problem/334/B
 using namespace std;
 int main() {
@@ -1259,6 +1266,46 @@ int main()
         cout<< s[i] <<"+";
     cout<< s[i] <<" ";
 }
+	https://codeforces.com/problemset/problem/339/A
+// 339A. Helpful Maths
+using namespace std;
+int main() {
+    string str; cin >> str;
+    sort(str.begin(), str.end()); /*
+    int mid = (str.size() - 1) / 2;
+    for(int i = mid; i < (int)str.size(); i++) {
+        if(i > mid) cout << '+';
+        cout << str[i];
+    } */
+    string res = "";
+    for(char ch : str) {
+        if(ch == '+') continue;
+        if(!res.empty()) res += '+';
+        res += ch;
+    } cout << res;
+}
+using namespace std;
+void HelpfulMath(){
+    string str, ans, res; cin >> str;
+    if(str.size() == 1){
+        cout << str;
+        return 0;
+    }
+    for(int i = 0; i < str.size(); i++){
+        if(str[i] == '+')
+            res += str[i];
+        else
+            ans += str[i];
+    }
+    sort(ans.begin(), ans.end());
+    for(int i = 0; i < ans.size(); i++){
+        cout << ans[i];
+        if(i == ans.size() - 1)
+            return 0;
+        else
+            cout << '+';
+    }
+}
 http://codeforces.com/contest/339/problem/A
 // HelpfulMaths
 using namespace std;
@@ -1534,7 +1581,20 @@ int main() {
     cout << (st.empty() ? "Yes" : "No") << "\n";
     return 0;
 }
-
+// 344A
+using namespace std;
+void Megnets(){
+    int n, cnt = 0;
+    cin >> n;
+    int arr[n];
+    for(int i = 0; i < n; i++)
+        cin >> arr[i];
+    for(int i = 0; i < n - 1; i++){
+        if(arr[i] != arr[i - 1])
+            cnt++;
+    }
+    cout << cnt;
+}
 http://codeforces.com/problemset/problem/344/A
 // A. Magnets
 using namespace std;
@@ -1662,6 +1722,22 @@ int main() {
 
     cout << groups << "\n";
     return 0;
+}
+	using namespace std;
+//352B
+void JeffAndPeriod(){
+    int n; cin >> n;
+    int arr[n];
+    for(int i = 0; i < n; i++)
+        cin >> arr[i];
+    unordered_map<int, int> idx;
+    for(int i = 0; i < n; i++){
+        if(idx.find(arr[i]) != idx.end()){
+            int dist = i - idx[arr[i]];
+            cout << "Distance between repeated element " << arr[i] << " id " << dist;
+        }
+        idx[arr[i]] = i;
+    }
 }
 https://codeforces.com/problemset/problem/353/A
 using namespace std;
@@ -1926,6 +2002,28 @@ int main() {
     fo(i, k) cout << n - k + 1 + i << " ";
     cout << ln;
 }
+	void b362() {
+    int n, m;
+    cin >> n >> m;
+    int buf[3000] = {0};
+    for (int i = 0; i < m; ++i)
+        cin >> buf[i];
+    sort(buf, buf + m);
+    if (buf[0] == 1 || buf[m - 1] == n)
+        cout << "NO";
+    else {
+        bool b = false;
+        for (int i = 0; i < m - 2; ++i) 
+            if (buf[i] + 1 == buf[i + 1] && buf[i] + 2 == buf[i + 2]) {
+                b = true;
+                break;
+            }
+        if (b)
+            cout << "NO";
+        else 
+            cout << "YES";
+    }
+}
 362/B
 using namespace std;
 int main() {
@@ -2036,6 +2134,54 @@ int main(){
         if(cnt == k + 1) res++;
     }
     cout << res;
+}
+	// 365A
+using namespace std;
+void GoodNumber(){
+    int n, k; cin >> n >> k;
+    int cnt = 0;
+    while(n--){
+        string str; cin >> str;
+        sort(str.begin(), str.end());
+        int freq[10]{0};
+        bool flag = true;
+        for(int i = 0; i < str.size(); i++)
+            freq[str[i] - '0']++;
+        for(int i = 0; i <= k; i++){
+            if(freq[i] == 0 && i <= k){
+                flag = false;
+                break;
+            }
+        }
+        if(flag)
+            cnt++;
+    }
+    cout << cnt;
+}
+void b365() {
+    int n;
+    cin >> n;
+    for (int i = 0; i < n; ++i)
+        cin >> buffer[i];
+    for (int i = 2; i < n; ++i)
+        if (buffer[i] == buffer[i - 1] + buffer[i - 2])
+            buf2[i] = 1;
+    int ma = 0;
+    int i = 2;
+    while(i < n) {
+        int num = 0;
+        while (i < n && buf2[i] == 1) {
+            i++;
+            num++;
+        }
+        if (num > ma)
+            ma = num;
+        i++;
+    }
+    if (n == 1)
+        cout << 1;
+    else 
+        cout << ma + 2;
 }
 using namespace std;
 // Valera and Plates
@@ -2341,6 +2487,38 @@ int main() {
     }
 
     cout << s1 << " " << s2 << "\n";
+}
+	// 381A
+using namespace std;
+void SirajaAndDima(){
+    int n; cin >> n;
+    deque <int> dq(n);
+    int siraj = 0, Dima = 0;
+    for(int i = 0; i < n; i++)
+        cin >> dq[i];
+    for(int i = 0; i < n; i++){
+        if(i % 2 == 0){
+            if(dq.back() > dq.front()){
+                siraj += dq.back();
+                dq.pop_back();
+            }
+            else{
+                siraj += dq.front();
+                dq.pop_front();
+            }
+        }
+        else{
+            if(dq.back() > dq.front()){
+                Dima += dq.back();
+                dq.pop_back();
+            }
+            else{
+                Dima += dq.front();
+                dq.pop_front();
+            }
+        }
+    }
+    cout << siraj << " " << Dima;
 }
 using namespace std;
 http://codeforces.com/contest/381/problem/A
