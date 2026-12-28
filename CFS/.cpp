@@ -137,6 +137,15 @@ int main() {
     for(int i = 0; i < right.size(); i++) cout << right[i] << endl;
     for(int i = left.size() - 1; i >= 0; i--) cout << left[i] << endl;
 }
+https://codeforces.com/contest/266/problem/A
+// 266A. Stones on the Table
+using namespace std;
+int main() {
+    int n, dup = 0; string str; cin >> n >> str;
+    for(int i = 1; i < n; i++) {
+        if(str[i] == str[i - 1]) ++dup;
+    } cout << dup;
+}
 
 https://codeforces.com/problemset/problem/254/B
 using namespace std;
