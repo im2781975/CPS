@@ -124,6 +124,19 @@ int main() {
         }
     } cout << res;
 }
+https://codeforces.com/problemset/problem/265/C
+// 265C. Escape from Stones
+using namespace std;
+int main() {
+    string str; cin >> str;
+    vector <int> left, right;
+    for(int i = 0; i < str.size(); ++i) {
+        if(str[i] == 'r') right.push_back(i + 1);
+        else left.push_back(i + 1);
+    }
+    for(int i = 0; i < right.size(); i++) cout << right[i] << endl;
+    for(int i = left.size() - 1; i >= 0; i--) cout << left[i] << endl;
+}
 
 https://codeforces.com/problemset/problem/254/B
 using namespace std;
