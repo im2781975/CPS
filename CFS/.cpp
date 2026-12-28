@@ -159,6 +159,20 @@ int main() {
         }
     } cout << str;
 }
+https://codeforces.com/contest/268/problem/A
+// 268A. Games
+using namespace std;
+int main() {
+    int n, cnt = 0; cin >> n;
+    vector <int> h(n), a(n);
+    for(int i = 0; i < n; ++i) cin >> h[i] >> a[i];
+    for(int i = 0; i < n; ++i) cnt += count(a.begin(), a.end(), h[i]); /*
+    for(int i = 0; i < n; ++i) {
+        for(int j = 0; j < n; ++j) {
+            if(i != j && h[i] == a[j]) ++cnt;
+        }
+    } */ cout << cnt;
+}
 
 https://codeforces.com/problemset/problem/254/B
 using namespace std;
