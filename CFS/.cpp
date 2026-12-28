@@ -76,6 +76,16 @@ int main() {
         arr[i][i] = s - row;
     } for(int i = 0; i < 3; i++) cout << arr[i][0] << ' ' << arr[i][1] << ' ' << arr[i][2] << endl;
 }
+https://codeforces.com/problemset/problem/260/A
+// 260A. Adding Digits
+using namespace std;
+int main() {
+    long long a, b; int n; cin >> a >> b >> n;
+    for(int d = 0; d < 10; ++d) {
+        int val = a * 10 + d;
+        if(val % b == 0) { cout << val << string(n - 1, '0'); return 0;}
+    } cout << -1;
+}
 
 https://codeforces.com/problemset/problem/254/B
 using namespace std;
