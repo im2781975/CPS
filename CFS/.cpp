@@ -106,6 +106,24 @@ int main() {
         if(str[pos] == tmp[i]) ++pos;
     } cout << pos + 1;
 }
+https://codeforces.com/problemset/problem/265/B
+// 265B. Roadside Trees (Simplified Edition)
+using namespace std;
+using ll = long long;
+int main() {
+    int n; cin >> n; vector <ll> ht(n);
+    for(int i = 0; i < n; ++i) cin >> ht[i];
+    ll res = 0, cur = 0;
+    for(int i = 0; i < n; ++i) {
+        res += ht[i] - cur; cur = ht[i]; res += 1;
+        if(i + 1 < n) {
+            res += 1;
+            if(cur > ht[i + 1]) {
+                res += cur - ht[i + 1]; cur = ht[i + 1];
+            }
+        }
+    } cout << res;
+}
 
 https://codeforces.com/problemset/problem/254/B
 using namespace std;
