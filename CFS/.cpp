@@ -86,6 +86,17 @@ int main() {
         if(val % b == 0) { cout << val << string(n - 1, '0'); return 0;}
     } cout << -1;
 }
+https://codeforces.com/problemset/problem/263/A
+// 263A. Beautiful Matrix
+using namespace std;
+int main() {
+    for(int i = 1; i <= 5; ++i) {
+        for(int j = 1; j <= 5; ++j) {
+            int x; cin >> x;
+            if(x == 1) { cout << abs(i - 3) + abs(j - 3); return 0; }
+        }
+    }
+}
 
 https://codeforces.com/problemset/problem/254/B
 using namespace std;
