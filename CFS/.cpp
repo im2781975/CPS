@@ -146,6 +146,19 @@ int main() {
         if(str[i] == str[i - 1]) ++dup;
     } cout << dup;
 }
+https://codeforces.com/problemset/problem/266/B
+// 266B. Queue at the School
+using namespace std;
+int main() {
+    int n, t; string str; cin >> n >> t >> str;
+    while(t--) {
+        for(int i = 0; i + 1 < n;) {
+            if(str[i] == 'B' && str[i + 1] == 'G') { 
+                swap(str[i], str[i + 1]); i += 2;
+            } else i++;
+        }
+    } cout << str;
+}
 
 https://codeforces.com/problemset/problem/254/B
 using namespace std;
