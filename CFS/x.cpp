@@ -2025,147 +2025,194 @@ int main() {
         mn = min(mn, res); mx = max(mx, res);
     } cout << max(mx, mx - mn) << endl;
 }
-// 255A
-Greg's Workout
+	https://codeforces.com/contest/248/problem/A
+// 248A. Cupboards
 using namespace std;
-void GresWorkout(){
-    int n; cin >> n;
-    vector <int> vec(n);
-    int chest = 0, biceps = 0, back = 0;
-    for(int i = 0; i < n; i++){
-        cin >> vec[i];
-        if(i % 3 == 0)
-            chest += vec[i];
-        else if(i % 3 == 1)
-            biceps += vec[i];
-        else
-            back += vec[i];
-    }
-    if(chest >= biceps && chest >= back)
-        cout << "chest";
-    else if(biceps >= chest && biceps >= back)
-        cout << "biceps";
-    else
-        cout << "back";
-}
-// 263A
-using namespace std;
-void BeautifulMatrix(){
-    int x, y;
-    int arr[5][5];
-    for(int i = 0; i < 5; i++){
-        for(int j = 0; j < 5; j++)
-            cin >> arr[i][j];
-    }
-    for(int i = 0; i < 5; i++){
-        for(int j = 0; j < 5; j++){
-            if(arr[i][j] == 1){
-                x = i; y = j;
-        }
-    }
-    cout >> abs(x - 2) + abs(y - 2);
-}
-// 265A
-using namespace std;
-void colorfulStone(){
-    string str, tmp; cin >> str >> tmp;
-    int pos = 0;
-    for(int i = 0; i < tmp.size(); i++){
-        if(str[pos] == tmp[i])
-            pos++;
-    }
-    cout << pos + 1;
-}
-// 266A
-using namespace std;
-void StoneOnTable(){
-    int n, cnt = 0; cin >> n;
-    char arr[n];
-    for(int i = 0; i < n; i++)
-        cin >> arr[i];
-    for(int i = 0; i < n - 1; i++){
-        if(arr[i] == arr[i + 1])
-            cnt++;
-    }
-    cout << cnt;
-}
-// 268A
-using namespace std;
-void Games(){
-    int n, cnt = 0;
-    cin >> n;
-    int arr[n], tmp[n];
-    for(int i = 0; i < n; i++){
-        int x, int y; cin >> x >> y;
-        arr[i] = x; 
-        tmp[i] = y;
-    }
-    for(int i = 0; i < n; i++){
-        for(int j = 0; j < n; j++){
-            if(arr[i] == tmp[j] && i != j)
-                cnt++;
-        }
-    }
-    cout << cnt;
-}
-using namespace std;
-void Game(){
-    int n, cnt = 0; cin >> n;
-    vector <int> vec(n), tmp(n);
-    for(int i = 0; i < n; i++)
-        cin >> vec[i] >> tmp[i];
-    sort(vec.begin(), vec.end());
-    sort(tmp.begin(), tmp.end());
-    for(int i = 0; i < n; i++){
-        for(int j = 0; j < n; j++){
-            if(vec[i] == tmp[j])
-                cnt++;
-        }
-    }
-    cout << cnt;
-}
-// 276A
-using namespace std;
-void LunchRush(){
-    int n, k, mx = INT_MIN;
-    cin >> n >> k;
-    while(n--){
-        int x, y; cin >> x >> y;
-        if(y > k) 
-            mx = max(mx, x - (y - k));
-        else
-            mx = max(mx, x);
-    }
-    cout << mx;
-}
-// 282A
-using namespace std;
-void BitsPlus(){
-    int n, cnt = 0;
-    cin >> n;
-    string a = "++X", b = "X++", c = "--X", d = "X--";
-    while(n--){
-        string str; cin >> str;
-        if(str == a || str == b)
-            cnt++;
-        else if(str == c || str == d)
-            cnt--;
-    }
-    cout << cnt;
-}
-// 289A
-using namespace std;
-void PenguinAndSegments(){
-    int n, k, sum = 0; cin >> n >> k;
-    while(n--){
+int main() {
+    int n, left = 0, right = 0; cin >> n;
+    for(int i = 0; i < n; ++i) {
         int l, r; cin >> l >> r;
-        sum += r - l + 1;
-    }
-    if(sum % k == 0)
-        cout << "0";
-    else
-        cout << k - (sum % k);
+        left += l; right += r;
+    } cout << min(left, n - left) + min(right, n - right);
 }
+https://codeforces.com/problemset/problem/252/C
+// 252C. Points on Line
+using namespace std;
+using ll = long long;
+int main() {
+    ll n, d; cin >> n >> d; vector <ll> x(n);
+    for(int i = 0; i < n; ++i) cin >> x[i];
+    ll res = 0, j = 0, l = 0; /*
+    for(int r = 0; r < n; ++r) {
+        while(l < r && x[r] - x[l] > d) ++l;
+        long long k = r - l; res += k * (k - 1) / 2;
+    } */ for(int i = 0; i < n; ++i) {
+        while(j + 1 < n && x[j + 1] - x[i] <= d) ++j;
+        ll k = j - i; res += k * (k - 1) / 2;
+    } cout << res;
+}
+https://codeforces.com/problemset/problem/253/A
+// 253A. Boys and Girls
+using namespace std;
+int main() {
+    int n, m; cin >> n >> m;
+    char a = 'B', b = 'G';
+    if(m > n) swap(n, m), swap(a, b);
+    string str; while(n || m) {
+        if(n) str += a, n--;
+        if(m) str += b, m--;
+    } /*string str(n + m, a);
+    for(int i = 1; i < 2 * m; i += 2) str[i] = b; */
+    cout << str;
+}
+https://codeforces.com/problemset/problem/255/A
+// 255A. Greg's Workout
+using namespace std;
+int main() {
+    int n, biceps = 0, chest = 0, back = 0; cin >> n;
+    vector <int> vec(n);
+    for(int i = 0; i < n; ++i) {
+        cin >> vec[i];
+        if(i % 3 == 0) chest += vec[i];
+        else if(i % 3 == 1) biceps += vec[i];
+        else back += vec[i];
+    } int mx = max({chest, biceps, back});
+    if(mx == chest) cout << "chest";
+    else if(mx == biceps) cout << "biceps";
+    else cout << "back"; /*
+    int arr[3] = {0, 0, 0};
+    for(int i = 0; i < n; ++i) {
+        int x; cin >> x;
+        arr[i % 3] += x;
+    } string str[3] = {"chest", " biceps", "back"};
+    int best = 0;
+    if (arr[1] > arr[best]) best = 1;
+    if (arr[2] > arr[best]) best = 2;
+    cout << str[best]; */
+}
+https://codeforces.com/problemset/problem/259/B
+// 259B. Little Elephant and Magic Square
+using namespace std;
+int main() {
+    array <array <long long, 3>, 3> arr{}; long long sum = 0;
+    for(int i = 0; i < 3; i++) {
+        for(int j = 0; j < 3; j++) { cin >> arr[i][j]; sum += arr[i][j]; }
+    } long long s = sum / 2;
+    for(int i = 0; i < 3; ++i) {
+        long long row = arr[i][0] + arr[i][1] + arr[i][2]; 
+        arr[i][i] = s - row;
+    } for(int i = 0; i < 3; i++) cout << arr[i][0] << ' ' << arr[i][1] << ' ' << arr[i][2] << endl;
+}
+https://codeforces.com/problemset/problem/260/A
+// 260A. Adding Digits
+using namespace std;
+int main() {
+    long long a, b; int n; cin >> a >> b >> n;
+    for(int d = 0; d < 10; ++d) {
+        int val = a * 10 + d;
+        if(val % b == 0) { cout << val << string(n - 1, '0'); return 0;}
+    } cout << -1;
+}
+https://codeforces.com/problemset/problem/263/A
+// 263A. Beautiful Matrix
+using namespace std;
+int main() {
+    for(int i = 1; i <= 5; ++i) {
+        for(int j = 1; j <= 5; ++j) {
+            int x; cin >> x;
+            if(x == 1) { cout << abs(i - 3) + abs(j - 3); return 0; }
+        }
+    }
+}
+https://codeforces.com/contest/265/problem/A
+// 265A. Colorful Stones (Simplified Edition)
+using namespace std;
+int main() {
+    int pos = 0; string str, tmp; cin >> str >> tmp;
+    for(int i = 0; i < tmp.size(); ++i) {
+        if(str[pos] == tmp[i]) ++pos;
+    } cout << pos + 1;
+}
+https://codeforces.com/problemset/problem/265/B
+// 265B. Roadside Trees (Simplified Edition)
+using namespace std;
+using ll = long long;
+int main() {
+    int n; cin >> n; vector <ll> ht(n);
+    for(int i = 0; i < n; ++i) cin >> ht[i];
+    ll res = 0, cur = 0;
+    for(int i = 0; i < n; ++i) {
+        res += ht[i] - cur; cur = ht[i]; res += 1;
+        if(i + 1 < n) {
+            res += 1;
+            if(cur > ht[i + 1]) {
+                res += cur - ht[i + 1]; cur = ht[i + 1];
+            }
+        }
+    } cout << res;
+}
+https://codeforces.com/problemset/problem/265/C
+// 265C. Escape from Stones
+using namespace std;
+int main() {
+    string str; cin >> str;
+    vector <int> left, right;
+    for(int i = 0; i < str.size(); ++i) {
+        if(str[i] == 'r') right.push_back(i + 1);
+        else left.push_back(i + 1);
+    }
+    for(int i = 0; i < right.size(); i++) cout << right[i] << endl;
+    for(int i = left.size() - 1; i >= 0; i--) cout << left[i] << endl;
+}
+https://codeforces.com/contest/266/problem/A
+// 266A. Stones on the Table
+using namespace std;
+int main() {
+    int n, dup = 0; string str; cin >> n >> str;
+    for(int i = 1; i < n; i++) {
+        if(str[i] == str[i - 1]) ++dup;
+    } cout << dup;
+}
+https://codeforces.com/problemset/problem/266/B
+// 266B. Queue at the School
+using namespace std;
+int main() {
+    int n, t; string str; cin >> n >> t >> str;
+    while(t--) {
+        for(int i = 0; i + 1 < n;) {
+            if(str[i] == 'B' && str[i + 1] == 'G') { 
+                swap(str[i], str[i + 1]); i += 2;
+            } else i++;
+        }
+    } cout << str;
+}
+https://codeforces.com/contest/268/problem/A
+// 268A. Games
+using namespace std;
+int main() {
+    int n, cnt = 0; cin >> n;
+    vector <int> h(n), a(n);
+    for(int i = 0; i < n; ++i) cin >> h[i] >> a[i];
+    for(int i = 0; i < n; ++i) cnt += count(a.begin(), a.end(), h[i]); /*
+    for(int i = 0; i < n; ++i) {
+        for(int j = 0; j < n; ++j) {
+            if(i != j && h[i] == a[j]) ++cnt;
+        }
+    } */ cout << cnt;
+}
+https://codeforces.com/problemset/problem/270/A
+// 270A. Fancy Fence
+using namespace std;
+int main() {
+    int t; cin >> t;
+    while(t--) {
+        int x; cin >> x; 
+        // x = (n - 2) * 180 / n; each internal angle 
+        // (180 - x) * n = 360; n repr the sides;
+        cout << (360 % (180 - x) == 0 ? "YES" : "NO") << endl;
+    }
+}
+
 // 334A
 using namespace std;
 void CandyBags(){
