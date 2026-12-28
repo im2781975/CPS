@@ -97,6 +97,15 @@ int main() {
         }
     }
 }
+https://codeforces.com/contest/265/problem/A
+// 265A. Colorful Stones (Simplified Edition)
+using namespace std;
+int main() {
+    int pos = 0; string str, tmp; cin >> str >> tmp;
+    for(int i = 0; i < tmp.size(); ++i) {
+        if(str[pos] == tmp[i]) ++pos;
+    } cout << pos + 1;
+}
 
 https://codeforces.com/problemset/problem/254/B
 using namespace std;
