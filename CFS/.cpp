@@ -173,6 +173,18 @@ int main() {
         }
     } */ cout << cnt;
 }
+https://codeforces.com/problemset/problem/270/A
+// 270A. Fancy Fence
+using namespace std;
+int main() {
+    int t; cin >> t;
+    while(t--) {
+        int x; cin >> x; 
+        // x = (n - 2) * 180 / n; each internal angle 
+        // (180 - x) * n = 360; n repr the sides;
+        cout << (360 % (180 - x) == 0 ? "YES" : "NO") << endl;
+    }
+}
 
 https://codeforces.com/problemset/problem/254/B
 using namespace std;
