@@ -63,6 +63,19 @@ int main() {
     if (arr[2] > arr[best]) best = 2;
     cout << str[best]; */
 }
+https://codeforces.com/problemset/problem/259/B
+// 259B. Little Elephant and Magic Square
+using namespace std;
+int main() {
+    array <array <long long, 3>, 3> arr{}; long long sum = 0;
+    for(int i = 0; i < 3; i++) {
+        for(int j = 0; j < 3; j++) { cin >> arr[i][j]; sum += arr[i][j]; }
+    } long long s = sum / 2;
+    for(int i = 0; i < 3; ++i) {
+        long long row = arr[i][0] + arr[i][1] + arr[i][2]; 
+        arr[i][i] = s - row;
+    } for(int i = 0; i < 3; i++) cout << arr[i][0] << ' ' << arr[i][1] << ' ' << arr[i][2] << endl;
+}
 
 https://codeforces.com/problemset/problem/254/B
 using namespace std;
