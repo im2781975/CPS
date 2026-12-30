@@ -1,3 +1,21 @@
+https://codeforces.com/problemset/problem/271/A
+// 271A. Beautiful Year
+using namespace std;
+bool distinct(int n) { 
+    set <int> st; while(n > 0) {
+        int val = n % 10;
+        if(st.count(val)) return false;
+        st.insert(val); n /= 10;
+    } return true;
+}
+int main() {
+    string str; int n; cin >> n; 
+    do {
+        str = to_string(++n);
+    } while(set <char> (str.begin(), str.end()).size() != 4);
+    // while(!distinct(++n));
+    cout << n;
+}
 
 using namespace std;
 http://codeforces.com/problemset/problem/271/A
