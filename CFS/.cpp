@@ -29,6 +29,15 @@ int main() {
         best = max(best, joy);
     } cout << best;
 }
+https://codeforces.com/contest/281/problem/A
+// 281A. Word Capitalization
+using namespace std;
+int main() {
+    string str; cin >> str;
+    // if(str[0] >= 97) str[0] = str[0] - 32;
+    // if(!str.empty() && islower(str[0]) str[0] = toupper(str[0]);
+    str[0] = toupper(str[0]); cout << str;
+}
 
 using namespace std;
 http://codeforces.com/problemset/problem/271/A
