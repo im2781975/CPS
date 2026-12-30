@@ -16,6 +16,19 @@ int main() {
     // while(!distinct(++n));
     cout << n;
 }
+https://codeforces.com/problemset/problem/276/A
+// 276A. Lunch Rush
+using namespace std;
+using ll = long long;
+int main() {
+	ll n, k; cin >> n >> k;
+    ll best = INT_MIN;
+    for(int i = 0; i < n; i++) {
+        ll f, t; cin >> f >> t;
+        ll joy = (t > k) ? (f - (t - k)) : f;
+        best = max(best, joy);
+    } cout << best;
+}
 
 using namespace std;
 http://codeforces.com/problemset/problem/271/A
