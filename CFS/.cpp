@@ -6393,6 +6393,54 @@ int main(){
     else cout << "No";
     return 0;
 }
+	// 616
+	using namespace std;
+int main() { 
+    int n,m; cin>>n>>m; 
+    int lights[n][2*m]; 
+    for(int i=0;i<n;i++){ 
+        for(int j=0;j<2*m;j++) { 
+            cin>>lights[i][j]; 
+        } 
+    } 
+    int ans=0; 
+    for(int i=0;i<n;i++) { 
+        for(int j=0;j<2*m;j+=2) { 
+            if(lights[i][j]==1 || lights[i][j+1]==1) 
+                    ans++; 
+        }
+    } 
+        cout<<ans<<endl; 
+}
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n, m;
+    cin >> n >> m;
+
+    vector<vector<int>> lights(n, vector<int>(2 * m));
+    
+    // Input
+    for (int i = 0; i < n; i++) {
+        for (int j = 0; j < 2 * m; j++) {
+            cin >> lights[i][j];
+        }
+    }
+
+    int ans = 0;
+    for (int i = 0; i < n; i++) {
+        for (int j = 0; j < 2 * m; j += 2) {
+            // If either of the two lights in a room is ON
+            if (lights[i][j] == 1 || lights[i][j + 1] == 1) {
+                ans++;
+            }
+        }
+    }
+
+    cout << ans << "\n";
+    return 0;
+}
 using namespace std;
 // problemset/problem/617/A
 // A. Elephant
