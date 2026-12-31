@@ -60,6 +60,14 @@ int main() {
     else if(in == 0) cout << allin << endl;
     else cout << 0 << endl;
 }
+https://codeforces.com/problemset/problem/285/A
+// 285A. Slightly Decreasing Permutations
+using namespace std;
+int main() {
+    int n, k; cin >> n >> k;
+    for(int i = n; i > n - k; --i) cout << i << ' ';
+    for(int i = 1; i <= n - k; i++) cout << i << (i == n - k ? '\n' : ' ');
+}
 
 using namespace std;
 http://codeforces.com/problemset/problem/271/A
