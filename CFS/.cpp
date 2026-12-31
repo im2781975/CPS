@@ -38,6 +38,17 @@ int main() {
     // if(!str.empty() && islower(str[0]) str[0] = toupper(str[0]);
     str[0] = toupper(str[0]); cout << str;
 }
+https://codeforces.com/contest/282/problem/A
+// 282A. Bit++
+using namespace std;
+int main() {
+    int t, cnt = 0; cin >> t;
+    while(t--) {
+        string str; cin >> str;
+        if(str == "++X" || str == "X++") cnt++;
+        else if(str == "--X" || str == "X--") cnt--;
+    } cout << cnt;
+}
 
 using namespace std;
 http://codeforces.com/problemset/problem/271/A
