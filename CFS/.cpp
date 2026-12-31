@@ -68,6 +68,17 @@ int main() {
     for(int i = n; i > n - k; --i) cout << i << ' ';
     for(int i = 1; i <= n - k; i++) cout << i << (i == n - k ? '\n' : ' ');
 }
+https://codeforces.com/problemset/problem/285/B
+// 285B. Find Marble
+using namespace std;
+int main() {
+    int n, s, t; cin >> n >> s >> t;
+    vector <int> vec(n + 1);
+    for(int i = 1; i <= n; ++i) cin >> vec[i];
+    int cur = s, steps = 0;
+    while(cur != t && steps <= n) { cur = vec[cur]; ++steps; }
+    cout << (cur == t ? steps : -1) << '\n';
+}
 
 using namespace std;
 http://codeforces.com/problemset/problem/271/A
