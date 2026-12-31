@@ -49,6 +49,17 @@ int main() {
         else if(str == "--X" || str == "X--") cnt--;
     } cout << cnt;
 }
+https://codeforces.com/problemset/problem/284/B
+// 284B. Cows and Poker Game
+using namespace std;
+int main() {
+    int n; string str; cin >> n >> str;
+    int allin = count(str.begin(), str.end(), 'A');
+    int in = count(str.begin(), str.end(), 'I');
+    if(in == 1) cout << 1 << endl;
+    else if(in == 0) cout << allin << endl;
+    else cout << 0 << endl;
+}
 
 using namespace std;
 http://codeforces.com/problemset/problem/271/A
