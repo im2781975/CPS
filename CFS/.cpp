@@ -79,7 +79,49 @@ int main() {
     while(cur != t && steps <= n) { cur = vec[cur]; ++steps; }
     cout << (cur == t ? steps : -1) << '\n';
 }
-
+https://codeforces.com/contest/285/problem/C
+// 285C. Building Permutation
+using namespace std;
+int main() {
+    int n; long long res = 0; cin >> n;
+    vector <int> arr(n);
+    for(int i = 0; i < n; i++) cin >> arr[i];
+    sort(arr.begin(), arr.end());
+    for(int i = 0; i < n; i++) res += abs((i + 1) - arr[i]);
+    cout << res;
+}
+https://codeforces.com/problemset/problem/287/A
+// 287A. IQ Test
+using namespace std;
+int main() {
+    vector <string> gd(4);
+    for(int i = 0; i < 4; i++) cin >> gd[i];
+    for(int i = 0; i < 3; ++i) {
+        for(int j = 0; j < 3; ++j) {
+            int cnt = (gd[i][j] == '#') + (gd[i + 1][j] == '#') + (gd[i][j + 1] == '#') + (gd[i + 1][j + 1] == '#');
+            if(cnt != 2) { cout << "YES"; return 0;}
+        }
+    } /* for(int r = 0; r < 3; r++) {
+        for(int c = 0; c < 3; c++) {
+            int black = 0;
+            for(int dr = 0; dr < 2; ++dr) {
+                for(int dc = 0; dc < 2; ++dc) {
+                    if(gd[r + dr][c + dc] == '#') ++black;
+                }
+            } if(black != 2) { cout << "YES"; return 0; }
+        }
+    } */ cout << "NO"; return 0;
+}
+https://codeforces.com/problemset/problem/289/A
+// 289A. Polo the Penguin and Segments
+using namespace std;
+int main() {
+    int n, k, sum = 0; cin >> n >> k;
+    while(n--) {
+        int l, r; cin >> l >> r; sum += r - l + 1;
+    } if(sum % k == 0) cout << "0";
+    else cout << (k - (sum % k)) % k;
+}
 using namespace std;
 http://codeforces.com/problemset/problem/271/A
 // Beautiful Year
