@@ -136,6 +136,20 @@ int main() {
         arr[x - 1] += left; arr[x + 1] += right; arr[x] = 0;
     } for(int i = 1; i <= n; i++) cout << arr[i] << " ";
 }
+https://codeforces.com/problemset/problem/304/A
+// 304A. Pythagorean Theorem II
+using namespace std;
+using ll = long long;
+int main() {
+    int n, cnt = 0; cin >> n; 
+    for(int i = 1; i < n; ++i) {
+        for(int j = i + 1; j < n; ++j) {
+            ll tmp = 1LL * i * i + 1LL * j * j; ll val = sqrt(tmp);
+            if(val * val == tmp && val <= n) ++cnt;
+        }
+    } cout << cnt;
+}
+
 using namespace std;
 http://codeforces.com/problemset/problem/271/A
 // Beautiful Year
