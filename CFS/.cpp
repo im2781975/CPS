@@ -122,6 +122,20 @@ int main() {
     } if(sum % k == 0) cout << "0";
     else cout << (k - (sum % k)) % k;
 }
+https://codeforces.com/problemset/problem/294/A
+// 294A. Shaass and Oskols
+using namespace std;
+int main() {
+    int n; cin >> n;
+    vector <int> arr(n + 2, 0);
+    for(int i = 1; i <= n; i++) cin >> arr[i];
+    int m; cin >> m;
+    while(m--) {
+        int x, y; cin >> x >> y;
+        int left = y - 1; int right = arr[x] - y;
+        arr[x - 1] += left; arr[x + 1] += right; arr[x] = 0;
+    } for(int i = 1; i <= n; i++) cout << arr[i] << " ";
+}
 using namespace std;
 http://codeforces.com/problemset/problem/271/A
 // Beautiful Year
